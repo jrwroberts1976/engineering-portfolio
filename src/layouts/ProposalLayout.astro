@@ -1,0 +1,30 @@
+---
+import BaseLayout from './BaseLayout.astro';
+const { frontmatter } = Astro.props;
+---
+<BaseLayout title={frontmatter.title} description={frontmatter.description}>
+  <section class="page-intro">
+    <div class="container section-heading">
+      <p class="eyebrow">Enterprise proposal · Zabbix / Grafana / Proxmox</p>
+      <h1>{frontmatter.title}</h1>
+      <p>{frontmatter.description}</p>
+      <a href="/projects/">← Engineering projects</a>
+    </div>
+  </section>
+  <section class="section section-soft">
+    <article class="container proposal"><slot /></article>
+  </section>
+</BaseLayout>
+<style>
+  .proposal{max-width:1000px;line-height:1.75;overflow-wrap:anywhere}
+  .proposal :global(h2){font-size:clamp(1.65rem,3vw,2.3rem);margin:2.6rem 0 1rem;border-bottom:1px solid var(--border);padding-bottom:.6rem;scroll-margin-top:160px}
+  .proposal :global(h3){font-size:1.25rem;margin:1.8rem 0 .7rem}
+  .proposal :global(p),.proposal :global(li){color:var(--text-muted)}
+  .proposal :global(a){color:var(--primary)}
+  .proposal :global(table){display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:1.2rem 0}
+  .proposal :global(th),.proposal :global(td){padding:.75rem 1rem;border:1px solid var(--border);text-align:left;min-width:7rem}
+  .proposal :global(th){background:var(--surface);color:var(--primary)}
+  .proposal :global(pre){overflow-x:auto;padding:1.2rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+  .proposal :global(blockquote){border-left:3px solid var(--primary);padding:.5rem 1rem;margin:1.4rem 0;background:var(--surface)}
+  .proposal :global(ul),.proposal :global(ol){padding-left:1.4rem}
+</style>
