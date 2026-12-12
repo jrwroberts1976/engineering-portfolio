@@ -20,11 +20,11 @@ import Hero from '../components/Hero.astro';
   <section class="section">
     <div class="container evidence">
       <div><p class="eyebrow">Engineering Experience</p><h2>Explore my engineering work.</h2><p>Project case studies cover design decisions, implementation, operations, troubleshooting, automation and recovery across the technologies I work with.</p></div>
-      <div class="button-row"><a class="button button-primary" href="/projects">Projects</a><a class="button button-secondary" href="/lab">Current engineering work</a></div>
+      <div class="button-row"><a class="button button-primary" href="/projects">Projects</a><a class="button button-secondary" href="/lab">Current engineering work</a><a class="button button-secondary" href="/projects/monitoring-proposal/">Monitoring Project Proposal</a></div>
     </div>
   </section>
 </BaseLayout>
 <style>
-.cap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.cap-grid a{display:grid;gap:.45rem;padding:1.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);text-decoration:none}.cap-grid strong{color:var(--primary);font-size:1.2rem}.cap-grid span,.evidence p{color:var(--text-muted)}.evidence{display:grid;grid-template-columns:1fr auto;gap:4rem;align-items:center}.evidence h2{margin:.2rem 0;font-size:clamp(2rem,4vw,3.5rem)}
+.cap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.cap-grid a{display:grid;gap:.45rem;padding:1.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);text-decoration:none}.cap-grid strong{color:var(--primary);font-size:1.2rem}.cap-grid span,.evidence p{color:var(--text-muted)}.evidence .button-row{flex-wrap:wrap}.evidence{display:grid;grid-template-columns:1fr auto;gap:4rem;align-items:center}.evidence h2{margin:.2rem 0;font-size:clamp(2rem,4vw,3.5rem)}
 @media(max-width:900px){.cap-grid{grid-template-columns:repeat(2,1fr)}.evidence{grid-template-columns:1fr}}@media(max-width:600px){.cap-grid{grid-template-columns:1fr}}
 </style>
