@@ -1,0 +1,31 @@
+name: Proposal dependency repair
+on:
+  push:
+    branches: [fix/monitoring-proposal-dependency-audit]
+permissions:
+  contents: read
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Generate compatible dependency updates
+        run: npm audit fix --ignore-scripts
+      - name: Enforce high severity audit
+        run: npm audit --audit-level=high
+      - name: Clean install and build
+        run: |
+          npm ci
+          npm run build
+          test -f dist/projects/monitoring-proposal/index.html
+          grep -Fq 'Monitoring Project Proposal' dist/index.html
+          grep -Fq 'Monitoring Project Proposal' dist/projects/index.html
+      - name: Return validated lockfile
+        run: |
+          node -e 'for(const f of ["package.json","package-lock.json"]) {const s=require("fs").readFileSync(f).toString("base64"); for(let i=0;i<s.length;i+=4000) console.log("REPAIR_FILE "+f+" "+i+" "+s.slice(i,i+4000));}'
