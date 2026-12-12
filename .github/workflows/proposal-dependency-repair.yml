@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: 22
       - name: Generate compatible dependency updates
-        run: npm audit fix --ignore-scripts
+        run: npm audit fix --ignore-scripts --audit-level=high
       - name: Enforce high severity audit
         run: npm audit --audit-level=high
       - name: Clean install and build
