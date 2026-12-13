@@ -248,7 +248,7 @@ export const careerJourney: CareerStage[] = [
     period: 'Current Engineering',
     title: 'Modern Infrastructure & Systems Engineering',
     description:
-      'Continues hands-on development across Linux, virtualisation, containers, automation, monitoring, networking, security, backup and recovery, combining current technologies with more than 20 years of operational infrastructure experience.',
+      'Designs, builds and operates a hybrid engineering environment spanning Linux, Proxmox VE, containers, AWS and network infrastructure. Develops Git-managed Infrastructure as Code using Ansible and Bash, with repeatable deployments, controlled change and recovery procedures. Integrates Zabbix and Grafana for infrastructure and service monitoring, Greenbone for vulnerability assessment, and Semaphore UI for operational automation and patch assessment. Develops backup and recovery assurance, including PostgreSQL and virtualisation backup validation. Uses AI-assisted engineering throughout architecture, implementation, testing, troubleshooting and documentation, with human review and controlled deployment. Combines more than 20 years of infrastructure and operational experience with modern platform engineering, operational resilience and continuous improvement.',
   },
 ];
 
