@@ -34,6 +34,7 @@ The value is in the integration, engineering, operational design and ongoing ser
 
 - [Architecture and AI incident example](#architecture-and-ai-integration)
 - [From initial alert to incident wash-up](#from-initial-alert-to-incident-wash-up)
+- [Jira and Confluence integration](#jira-and-confluence-integration)
 - [Commercial proposal and hosting costs](#commercial-proposal)
 - [Governance, risk and delivery](#governance-risk-and-delivery)
 
@@ -138,6 +139,71 @@ We can support the customer with a structured incident review containing:
 - Recovery actions, approvals and service validation results.
 - Lessons learned, monitoring improvements, preventive controls and a tracked action register.
 - A management-ready summary and a technical record for knowledge transfer.
+
+### Jira and Confluence integration
+
+The proposed platform can integrate with the customer's existing Atlassian environment, connecting infrastructure monitoring to established IT service management (ITSM), incident management, problem management and knowledge management processes. Jira Service Management (JSM), where available, can act as the service desk and incident system of record; Jira can track engineering work and improvement actions; Confluence can act as the operational knowledge base. The exact integration depends on the customer's Jira and Confluence editions, licensing, permissions and deployment model.
+
+| Lifecycle stage | Jira / Jira Service Management | Confluence |
+| --- | --- | --- |
+| Initial alert | Create or update an incident automatically from a Zabbix webhook via an approved API integration. Include event ID, severity, affected Proxmox host or guest and Grafana dashboard link. | Link the relevant service overview and troubleshooting runbook. |
+| Triage and escalation | Assign the responsible team, assess business impact and urgency, track acknowledgement and applicable SLAs, and invoke the major incident process where appropriate. | Provide service dependencies, escalation contacts and known-error guidance. |
+| Investigation | Record findings, related incidents, technical tasks, timestamps and evidence links. Proposed AI can draft summaries and suggested next steps for review. | Provide searchable historical incidents, architecture diagrams and approved diagnostic procedures. |
+| Mitigation and restoration | Track recovery tasks, link any required change record and record approvals, actions and outcomes. | Provide version-controlled or versioned recovery instructions, including validation and rollback steps. |
+| Recovery and closure | Record restoration evidence, customer confirmation where required, resolution time and closure reason. | Update service documentation and capture any new troubleshooting knowledge. |
+| Incident wash-up | Link the incident to a problem record or engineering backlog; create corrective and preventive action tickets with owners, due dates and acceptance criteria. | Draft, review and publish a blameless post-incident review with the timeline, impact, root cause evidence, lessons learned and linked actions. |
+| Continuous improvement | Track outstanding actions, recurrence, trends and delivery against commitments through Jira reports and service reviews. | Maintain approved runbooks, known errors, service documentation and lessons learned for future incidents. |
+
+### Integration workflow
+
+```text
+Proxmox host / guest
+        |
+        v
+Zabbix alert -----> Grafana evidence and dashboards
+        |
+        v
+Integration service / approved webhook
+        |
+        +---------> Jira Service Management incident
+        |                     |
+        |              Triage / assignment / escalation
+        |                     |
+        +---------> AI-assisted analysis (proposed)
+                              |
+                     Engineer-reviewed findings
+                              |
+                     Recovery and validation
+                              |
+                   Confluence post-incident review
+                              |
+                     Jira improvement actions
+                              |
+               Updated runbooks and monitoring rules
+```
+
+We would use a stable Zabbix problem event ID and, where appropriate, service correlation rules to avoid duplicate tickets. Repeat notifications can update the existing incident rather than generating new ones. Recovery events can add evidence and flag the incident for review; ticket closure remains governed by the customer's workflow and service validation requirements.
+
+### Worked example: from alert to accountable improvement
+
+The following identifiers and records are illustrative.
+
+1. **Jira incident INC-1042:** Zabbix reports a runaway AI workload on a Proxmox guest. The incident includes the relevant Grafana dashboard, affected host and guest, alert timestamps and severity. The service desk validates business impact and assigns the infrastructure or application team.
+2. **Technical investigation:** An approved AI integration drafts a summary of resource saturation, relevant application logs and possible causes. Engineers verify the findings, record the actual cause when established and link the appropriate Confluence recovery runbook.
+3. **Recovery:** An authorised operator cancels the offending query. Jira records the action and any required approval. Zabbix and Grafana provide evidence that resource utilisation and dependent services have recovered.
+4. **Confluence post-incident review:** A proposed AI-assisted draft captures the incident timeline, business impact, contributing factors, restoration evidence and lessons learned. The incident manager and technical owners validate it before publication.
+5. **Jira improvement backlog:** Create linked actions to introduce an application query timeout, review Proxmox CPU limits, improve alert thresholds and update the Confluence runbook. Each action has an owner, due date and testable completion criteria.
+6. **Close the improvement loop:** Review the actions at the next service review, verify that changes are effective and update the monitoring configuration and operational knowledge base.
+
+### AI-assisted knowledge and reporting
+
+Subject to approval, AI can retrieve relevant Confluence runbooks and previous incident reviews using permission-aware access, compare that guidance against current monitoring evidence, and draft Jira updates, technical handovers and management summaries. All generated content is treated as a draft until reviewed; sources, uncertainty and approval records must be retained. AI must not bypass access controls, execute unrestricted production changes, or close incidents independently.
+
+### Commercial and governance considerations
+
+The proposed integration is designed to complement existing Jira and Confluence environments, not replace them. We can help configure event-to-ticket mappings, escalation rules, issue templates, knowledge-base structure, review templates and reporting. Service accounts should have least-privilege access, sensitive telemetry should be minimised or redacted, and integrations should use approved APIs, encrypted transport, retry controls and auditable activity. Jira and Confluence licensing, additional connector development and customer-specific workflow customisation are subject to discovery and separate agreement where outside the contracted scope. If the customer uses cloud-hosted Atlassian services, the locally hosted monitoring platform would transmit only approved data; local hosting alone does not guarantee that all incident information remains on-premises.
+
+**Business value:** a traceable journey from monitoring event to restored service, documented knowledge and completed preventive actions, with reduced manual copying between monitoring, service desk and knowledge management tools.
 
 ### Operational boundaries and service value
 
