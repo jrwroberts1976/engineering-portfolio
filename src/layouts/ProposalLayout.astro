@@ -1,30 +1,253 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 const { frontmatter } = Astro.props;
+
+const benefits = [
+  { number: '01', title: 'See the whole estate', body: 'Bring Proxmox clusters, hypervisors, virtual machines and containers into a single operational view. Zabbix agents add operating-system and application evidence.', link: '#zabbix-agents-visibility-inside-the-operating-system', label: 'Explore monitoring coverage' },
+  { number: '02', title: 'Restore services with confidence', body: 'Move from an actionable alert to investigation, controlled recovery and a documented incident wash-up. Proposed AI assistance helps engineers interpret the evidence.', link: '#from-initial-alert-to-incident-wash-up', label: 'Explore incident management' },
+  { number: '03', title: 'Build operational resilience', body: 'Keep the platform maintained, review patch compliance and demonstrate recoverability through planned resilience and disaster recovery exercises.', link: '#operational-support-resilience-patching-and-disaster-recovery', label: 'Explore operational support' },
+];
+const lifecycle = [
+  { title: 'Detect', body: 'Zabbix identifies an issue.' },
+  { title: 'Understand', body: 'Grafana and guest telemetry establish context.' },
+  { title: 'Respond', body: 'Teams investigate, escalate and approve recovery.' },
+  { title: 'Validate', body: 'Monitoring and service checks confirm recovery.' },
+  { title: 'Improve', body: 'Wash-up, corrective actions and updated runbooks.' },
+];
+const detailLinks = [
+  { title: 'Architecture & agents', body: 'Proxmox API, operating-system agents and AI investigation.', href: '#architecture-and-ai-integration' },
+  { title: 'Technical specifications', body: 'Component sizing, PostgreSQL, storage and backup design.', href: '#technical-specification-and-database-architecture' },
+  { title: 'Incident lifecycle', body: 'From initial alert to restoration and incident wash-up.', href: '#from-initial-alert-to-incident-wash-up' },
+  { title: 'Jira, Confluence & Git', body: 'Optional service management and engineering integrations.', href: '#jira-and-confluence-integration' },
+  { title: 'Operational support', body: 'OS patching, resilience and disaster recovery testing.', href: '#operational-support-resilience-patching-and-disaster-recovery' },
+  { title: 'High availability', body: 'Optional BAU clustering and rolling maintenance.', href: '#optional-high-availability-clustering-for-247-bau-coverage' },
+  { title: 'Application lifecycle', body: 'Core application patching, upgrades and compatibility.', href: '#core-application-upgrades-and-patch-management' },
+  { title: 'Commercial & governance', body: 'Itemised pricing, support boundaries, risks and delivery.', href: '#commercial-proposal' },
+];
 ---
 <BaseLayout title={frontmatter.title} description={frontmatter.description}>
-  <section class="page-intro">
-    <div class="container section-heading">
-      <p class="eyebrow">Enterprise proposal · Zabbix / Grafana / Proxmox</p>
-      <h1>{frontmatter.title}</h1>
-      <p>{frontmatter.description}</p>
-      <a href="/projects/">← Engineering projects</a>
-    </div>
-  </section>
-  <section class="section section-soft">
-    <article class="container proposal"><slot /></article>
-  </section>
+  <div class="sales-page">
+    <section class="sales-hero">
+      <div class="container">
+        <a class="back-link" href="/projects/">← Engineering projects</a>
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Enterprise monitoring &amp; operational assurance</p>
+            <h1>Know sooner.<br/><span>Recover faster.</span><br/>Operate with confidence.</h1>
+            <p class="hero-copy">A locally hosted monitoring and incident management solution for Proxmox environments. Combine reliable infrastructure visibility, engineering support and optional AI-assisted investigation, from the first alert to the final incident review.</p>
+            <div class="button-row">
+              <a class="button button-primary" href="/contact/">Discuss your requirements</a>
+              <a class="button button-secondary" href="#investment">Explore the proposal</a>
+            </div>
+            <p class="small-note">Illustrative enterprise offering · James Roberts · Discovery-led design</p>
+          </div>
+          <figure class="system-figure" aria-labelledby="architecture-caption">
+            <div class="figure-head"><span class="figure-label">THE SOLUTION AT A GLANCE</span><span class="status-dot">Locally hosted</span></div>
+            <div class="diagram-box"><strong>Proxmox estate</strong><small>Clusters · hosts · VMs · containers</small></div>
+            <div class="diagram-line"><span>API + Zabbix agents</span></div>
+            <div class="diagram-row">
+              <div class="diagram-box core"><strong>Zabbix</strong><small>Collect · detect · alert</small></div>
+              <div class="diagram-box"><strong>Grafana</strong><small>Visualise · analyse</small></div>
+            </div>
+            <div class="diagram-line"><span>Operational evidence</span></div>
+            <div class="diagram-box"><strong>Engineering operations</strong><small>Incident response · maintenance · recovery</small></div>
+            <div class="diagram-addons"><span>Optional AI</span><span>Jira</span><span>Confluence</span><span>Git</span></div>
+            <figcaption id="architecture-caption">Proposed logical architecture. Optional integrations are scoped to the customer environment.</figcaption>
+          </figure>
+        </div>
+        <div class="hero-metrics">
+          <div><strong>24/7</strong><span>Automated monitoring</span></div>
+          <div><strong>50</strong><span>Illustrative hypervisor scope</span></div>
+          <div><strong>500</strong><span>Illustrative guest scope</span></div>
+          <div><strong>Local</strong><span>Core platform hosting</span></div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="proposal-nav" aria-label="Proposal sections">
+      <div class="container nav-links">
+        <a href="#customer-value">Business value</a>
+        <a href="#incident-journey">Incident journey</a>
+        <a href="#service-assurance">Support &amp; resilience</a>
+        <a href="#investment">Investment</a>
+        <a href="#technical-details">Technical details</a>
+      </div>
+    </nav>
+
+    <section class="sales-section" id="customer-value">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">Why this solution</p><h2>More than monitoring.</h2><p>Know what is affected, give engineers the evidence to act and turn operational lessons into measurable improvements.</p></div>
+        <div class="benefit-grid">
+          {benefits.map((b) => <article class="benefit-card"><span class="step-number">{b.number}</span><h3>{b.title}</h3><p>{b.body}</p><a href={b.link}>{b.label} →</a></article>)}
+        </div>
+        <div class="technology-strip"><span>Built on established technologies</span><div><strong>Proxmox VE</strong><strong>Zabbix</strong><strong>Grafana</strong><strong>PostgreSQL</strong></div></div>
+        <p class="small-note">The core community software has no mandatory per-host monitoring licence fee. Optional vendor support, infrastructure and integrations are separate.</p>
+      </div>
+    </section>
+
+    <section class="sales-section sales-alt" id="incident-journey">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">From alert to improvement</p><h2>One connected incident journey.</h2><p>Designed to complement your engineering and IT service management teams, not replace their authority or processes.</p></div>
+        <ol class="lifecycle">
+          {lifecycle.map((step, i) => <li><span class="life-number">{String(i+1).padStart(2,'0')}</span><h3>{step.title}</h3><p>{step.body}</p></li>)}
+        </ol>
+        <div class="example-panel">
+          <div><p class="eyebrow">Illustrative use case</p><h3>A runaway AI workload threatens neighbouring services.</h3><p>Zabbix detects sustained resource pressure. Grafana shows the affected VM and hypervisor. Proposed AI analysis combines guest process telemetry and available application evidence to suggest a cause. Engineers validate and approve recovery, then confirm service health and document preventative actions.</p><a class="inline-link" href="#example-runaway-ai-query">Read the full worked example →</a></div>
+          <div class="sample-metrics" aria-label="Hypothetical example values">
+            <span class="sample-label">Example data · not live telemetry</span>
+            <div><span>Guest CPU</span><strong>98%</strong><div class="meter"><i style="width:98%"></i></div></div>
+            <div><span>Hypervisor CPU</span><strong>95%</strong><div class="meter"><i style="width:95%"></i></div></div>
+            <small>Example trigger: above 90% for 10 minutes.</small>
+          </div>
+        </div>
+        <div class="integration-row"><div><strong>Jira</strong><span>Incidents &amp; actions</span></div><div><strong>Confluence</strong><span>Runbooks &amp; wash-ups</span></div><div><strong>Git</strong><span>Reviewed engineering changes</span></div><a class="inline-link" href="#jira-and-confluence-integration">Explore optional integrations →</a></div>
+      </div>
+    </section>
+
+    <section class="sales-section" id="service-assurance">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">Operational assurance</p><h2>Designed to be operated, not just installed.</h2><p>Ongoing engineering support helps keep the monitoring platform reliable, secure and recoverable.</p></div>
+        <div class="assurance-grid">
+          <article class="benefit-card"><h3>Lifecycle management</h3><p>OS and application patching, supported version planning, dependency reviews and controlled upgrades.</p><a href="#core-application-upgrades-and-patch-management">Application lifecycle →</a></article>
+          <article class="benefit-card"><h3>Resilience &amp; recovery</h3><p>Scoped resilience exercises, backup restoration and disaster recovery testing against agreed recovery objectives.</p><a href="#disaster-recovery-testing">Recovery testing →</a></article>
+          <article class="benefit-card"><h3>Optional BAU clustering</h3><p>Redundant platform components and rolling OS maintenance designed to minimise interruption to 24/7 monitoring.</p><a href="#optional-high-availability-clustering-for-247-bau-coverage">Clustering design →</a></article>
+        </div>
+        <div class="boundary-note"><strong>High availability is not disaster recovery.</strong><p>Zero planned downtime is a design objective for supported rolling OS maintenance, not a guarantee for every failure or application upgrade. Local clustering covers agreed BAU scenarios; site-level recovery needs an independent DR design. Automated monitoring is 24/7; human support hours depend on the service agreement.</p></div>
+      </div>
+    </section>
+
+    <section class="sales-section sales-alt" id="investment">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">Indicative commercial proposal</p><h2>A transparent investment.</h2><p>Planning scope: up to 50 Proxmox hypervisors and 500 guests. Final pricing is agreed after discovery, capacity assessment and confirmation of service requirements.</p></div>
+        <div class="price-grid">
+          <article class="price-card"><p>One-off implementation</p><strong>£30,000</strong><span>Design, build, integration, acceptance and handover.</span></article>
+          <article class="price-card primary-price"><p>Annual standard maintenance</p><strong>£36,000</strong><span>Platform maintenance, patching, incident assistance and agreed resilience and DR testing.</span></article>
+          <article class="price-card"><p>First-year total</p><strong>£66,000</strong><span>Implementation plus first year of standard maintenance.</span></article>
+        </div>
+        <div class="commercial-summary"><div><strong>Standard</strong><p>24/7 automated monitoring; business-hours technical support, with a proposed critical response target of four business hours.</p></div><div><strong>Premium · from £75,000/year</strong><p>Proposed 24/7 human engineering support, subject to staffing, scope and agreement.</p></div></div>
+        <p class="small-note">Illustrative, non-binding fees exclude VAT, hardware, hosting, AI usage and vendor subscriptions. HA clustering and additional integrations or estate-wide services are separately scoped. Response targets are not resolution guarantees.</p>
+        <a class="inline-link" href="#commercial-proposal">View itemised costs and support options →</a>
+      </div>
+    </section>
+
+    <section class="sales-section" id="technical-details">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">Technical proposal</p><h2>The detail behind the solution.</h2><p>For architects, operations leads and procurement teams: explore the full design, assumptions, costs and governance without cluttering the customer overview.</p></div>
+        <div class="detail-grid">
+          {detailLinks.map((d) => <a class="detail-link" href={d.href}><strong>{d.title} <span aria-hidden="true">↗</span></strong><small>{d.body}</small></a>)}
+        </div>
+        <details class="appendix" id="proposal-detail">
+          <summary>Read the complete technical and commercial proposal <span>Expand / collapse</span></summary>
+          <article class="proposal"><slot /></article>
+        </details>
+      </div>
+    </section>
+
+    <section class="sales-section sales-final">
+      <div class="container final-grid">
+        <div><p class="eyebrow">Next step</p><h2>Let's design the right solution for your estate.</h2><p>A discovery workshop would establish your monitoring coverage, critical services, operational processes, availability requirements and integration priorities. The enterprise design and AI features are proposed capabilities, informed by practical engineering experience and subject to validation.</p></div>
+        <div class="button-row"><a class="button button-primary" href="/contact/">Arrange a discovery conversation</a></div>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
+<script>
+  function revealProposalAnchor() {
+    let id = '';
+    try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
+    if (!id) return;
+    const target = document.getElementById(id);
+    const appendix = document.getElementById('proposal-detail');
+    if (target && appendix instanceof HTMLDetailsElement && appendix.contains(target) && target !== appendix) {
+      if (!appendix.open) {
+        appendix.open = true;
+        requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
+      }
+    }
+  }
+  revealProposalAnchor();
+  window.addEventListener('hashchange', revealProposalAnchor);
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (href === window.location.hash) revealProposalAnchor();
+  });
+</script>
 <style>
-  .proposal{max-width:1000px;line-height:1.75;overflow-wrap:anywhere}
-  .proposal :global(h2){font-size:clamp(1.65rem,3vw,2.3rem);margin:2.6rem 0 1rem;border-bottom:1px solid var(--border);padding-bottom:.6rem;scroll-margin-top:160px}
-  .proposal :global(h3){font-size:1.25rem;margin:1.8rem 0 .7rem}
+  .sales-page{--accent:#5db8ff;--quiet:#9fb4cc}
+  .sales-page :global([id]){scroll-margin-top:150px}
+  .sales-hero{padding:3rem 0 2.8rem;background:radial-gradient(ellipse at 80% 25%,rgba(36,146,232,.12),transparent 58%)}
+  .back-link{display:inline-block;margin-bottom:2.5rem;color:var(--text-muted);font-size:.86rem;text-decoration:none}
+  .back-link:hover,.inline-link:hover,.benefit-card a:hover{text-decoration:underline;text-underline-offset:4px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+  .hero-grid h1{margin:0;font-size:clamp(2.6rem,5.2vw,4.85rem);line-height:1.05;letter-spacing:-.055em}
+  .hero-grid h1 span{color:var(--accent)}
+  .hero-copy{max-width:610px;color:var(--text-muted);font-size:clamp(1.03rem,1.4vw,1.18rem);line-height:1.7;margin:1.45rem 0 1.65rem}
+  .small-note{color:var(--quiet);font-size:.84rem;line-height:1.6;margin:1rem 0}
+  .system-figure{margin:0;padding:1.4rem;border:1px solid var(--border-strong);border-radius:20px;background:linear-gradient(150deg,#13263e,#0a1829);box-shadow:var(--shadow)}
+  .figure-head{display:flex;justify-content:space-between;align-items:center;gap:.75rem;margin-bottom:1.15rem;flex-wrap:wrap}
+  .figure-label{font-size:.65rem;letter-spacing:.12em;color:var(--quiet);font-weight:800}
+  .status-dot{font-size:.72rem;color:#a8d8fb;display:flex;gap:.4rem;align-items:center}
+  .status-dot:before{content:'';width:7px;height:7px;background:#72c7fc;border-radius:50%}
+  .diagram-box{display:grid;gap:.15rem;text-align:center;padding:.85rem .55rem;border:1px solid rgba(93,184,255,.22);border-radius:10px;background:rgba(93,184,255,.055)}
+  .diagram-box strong{font-size:1rem}.diagram-box small{color:var(--quiet);font-size:.72rem}
+  .diagram-box.core{border-color:#5db8ff;background:rgba(93,184,255,.11)}
+  .diagram-row{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+  .diagram-line{min-height:2.5rem;display:flex;justify-content:center;align-items:center;position:relative}
+  .diagram-line:before{content:'';position:absolute;left:50%;height:100%;width:1px;background:rgba(93,184,255,.45)}
+  .diagram-line span{z-index:1;background:#102039;padding:0 .55rem;font-size:.68rem;color:var(--quiet)}
+  .diagram-addons{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin-top:.85rem}
+  .diagram-addons span{font-size:.7rem;padding:.22rem .5rem;border:1px solid var(--border);border-radius:5px;color:var(--quiet)}
+  figcaption{margin-top:1rem;font-size:.72rem;color:var(--quiet);line-height:1.5}
+  .hero-metrics{display:grid;grid-template-columns:repeat(4,1fr);margin-top:3rem;border-block:1px solid var(--border);padding:1.15rem 0}
+  .hero-metrics>div{padding:.25rem 1.1rem;border-right:1px solid var(--border);display:grid;gap:.12rem}
+  .hero-metrics>div:first-child{padding-left:0}.hero-metrics>div:last-child{border:0}
+  .hero-metrics strong{font-size:clamp(1.55rem,3vw,2.2rem);line-height:1.15;color:var(--text);letter-spacing:-.04em}.hero-metrics span{font-size:.82rem;color:var(--quiet)}
+  .proposal-nav{border-block:1px solid var(--border);background:#0d1a2b}
+  .nav-links{display:flex;gap:1.5rem;overflow-x:auto;padding-block:.9rem}
+  .nav-links a{font-size:.86rem;color:var(--text-muted);font-weight:700;text-decoration:none;white-space:nowrap}.nav-links a:hover{color:var(--accent)}
+  .sales-section{padding:4.4rem 0}.sales-alt{background:rgba(255,255,255,.025);border-block:1px solid var(--border)}
+  .sales-section .section-heading{max-width:780px;margin-bottom:2rem}
+  .sales-section .section-heading h2,.final-grid h2{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.04em;line-height:1.12}
+  .sales-section .section-heading p:last-child{margin-top:1rem}
+  .benefit-grid,.assurance-grid,.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+  .benefit-card{padding:1.5rem;border:1px solid var(--border);background:rgba(18,34,56,.72);border-radius:14px;display:flex;flex-direction:column}
+  .step-number{font-size:.78rem;color:var(--accent);font-weight:800;letter-spacing:.1em}
+  .benefit-card h3{margin:.65rem 0 .5rem;font-size:1.3rem;letter-spacing:-.02em;line-height:1.3}
+  .benefit-card p{color:var(--text-muted);margin:0 0 1.2rem;font-size:.95rem}
+  .benefit-card a,.inline-link{font-size:.88rem;color:var(--accent);font-weight:750;text-decoration:none;margin-top:auto}
+  .technology-strip{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.65rem;padding-top:1.4rem;border-top:1px solid var(--border)}
+  .technology-strip>span{font-size:.8rem;color:var(--quiet)}.technology-strip>div{display:flex;flex-wrap:wrap;gap:1.2rem}.technology-strip strong{font-size:.97rem;color:#d9e7f6}
+  .lifecycle{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;padding:0;margin:2rem 0 2.25rem}
+  .lifecycle li{border-top:2px solid var(--border-strong);padding-top:1rem}
+  .life-number{font-size:.75rem;font-weight:800;color:var(--accent)}.lifecycle h3{margin:.25rem 0;font-size:1.15rem}.lifecycle p{color:var(--text-muted);font-size:.86rem;line-height:1.55;margin:.2rem 0}
+  .example-panel{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr);gap:2rem;align-items:center;padding:1.6rem;border:1px solid var(--border-strong);border-radius:15px;background:var(--background-soft)}
+  .example-panel h3{font-size:1.55rem;line-height:1.25;letter-spacing:-.025em;margin:.3rem 0 .8rem}.example-panel p:not(.eyebrow){color:var(--text-muted);font-size:.96rem}
+  .sample-metrics{display:grid;gap:.9rem;border-left:1px solid var(--border);padding-left:1.4rem}
+  .sample-label,.sample-metrics small{font-size:.72rem;color:var(--quiet)}.sample-metrics>div{display:grid;grid-template-columns:1fr auto;gap:.35rem;align-items:baseline}.sample-metrics>div>span{color:var(--text-muted);font-size:.86rem}.sample-metrics strong{color:#ffbc81;font-size:1.35rem;line-height:1.2}.meter{height:6px;border-radius:8px;background:rgba(255,255,255,.1);grid-column:1/-1;overflow:hidden}.meter i{display:block;height:100%;background:#e4a06b;border-radius:8px}
+  .integration-row{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;margin-top:1.5rem}.integration-row>div{display:grid;gap:.05rem}.integration-row strong{font-size:.93rem}.integration-row span{color:var(--quiet);font-size:.78rem}.integration-row>a{margin-left:auto}
+  .boundary-note{margin-top:1.3rem;border-left:3px solid var(--accent);padding:.8rem 1.15rem;background:rgba(93,184,255,.055)}.boundary-note p{margin:.3rem 0;color:var(--text-muted);font-size:.9rem}
+  .price-card{display:grid;align-content:start;gap:.6rem;padding:1.6rem;border:1px solid var(--border);border-radius:14px;background:var(--background-soft)}.primary-price{border-color:var(--accent)}
+  .price-card p{margin:0;font-size:.88rem;font-weight:700;color:var(--text-muted)}.price-card>strong{font-size:clamp(2rem,3.5vw,2.85rem);letter-spacing:-.055em;line-height:1.25}.price-card>span{font-size:.9rem;color:var(--text-muted)}
+  .commercial-summary{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.4rem;padding:1.1rem 0;border-block:1px solid var(--border)}.commercial-summary p{font-size:.9rem;color:var(--text-muted);margin:.3rem 0}
+  .detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin-bottom:1.5rem}.detail-link{display:grid;padding:1rem 1.15rem;border:1px solid var(--border);background:rgba(18,34,56,.55);border-radius:10px;text-decoration:none}.detail-link:hover{border-color:var(--accent)}.detail-link strong{font-size:.96rem;color:var(--accent);display:flex;justify-content:space-between;gap:.5rem}.detail-link small{color:var(--text-muted);font-size:.83rem}
+  .appendix{border:1px solid var(--border);border-radius:13px;background:var(--background-soft)}.appendix>summary{padding:1.1rem 1.3rem;cursor:pointer;font-weight:750;color:var(--text)}.appendix>summary span{float:right;font-weight:500;font-size:.8rem;color:var(--quiet)}.appendix[open]>summary{border-bottom:1px solid var(--border)}
+  .proposal{max-width:1020px;margin:auto;padding:1.5rem 1.6rem 2rem;line-height:1.75;overflow-wrap:anywhere}
+  .proposal :global(h2){font-size:clamp(1.65rem,3vw,2.2rem);margin:2.5rem 0 1rem;border-bottom:1px solid var(--border);padding-bottom:.6rem}
+  .proposal :global(h3){font-size:1.25rem;margin:1.8rem 0 .7rem}.proposal :global(h4){font-size:1.05rem;margin:1.4rem 0 .5rem}
   .proposal :global(p),.proposal :global(li){color:var(--text-muted)}
   .proposal :global(a){color:var(--primary)}
   .proposal :global(table){display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:1.2rem 0}
-  .proposal :global(th),.proposal :global(td){padding:.75rem 1rem;border:1px solid var(--border);text-align:left;min-width:7rem}
+  .proposal :global(th),.proposal :global(td){padding:.65rem .8rem;border:1px solid var(--border);text-align:left;min-width:7rem;font-size:.9rem}
   .proposal :global(th){background:var(--surface);color:var(--primary)}
-  .proposal :global(pre){overflow-x:auto;padding:1.2rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+  .proposal :global(pre){overflow-x:auto;padding:1.1rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);font-size:.85rem;overflow-wrap:normal}
   .proposal :global(blockquote){border-left:3px solid var(--primary);padding:.5rem 1rem;margin:1.4rem 0;background:var(--surface)}
   .proposal :global(ul),.proposal :global(ol){padding-left:1.4rem}
+  .sales-final{border-top:1px solid var(--border-strong);background:linear-gradient(130deg,rgba(36,146,232,.12),transparent 70%)}.final-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center}.final-grid h2{margin:0}.final-grid p:not(.eyebrow){color:var(--text-muted);max-width:760px}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.system-figure{max-width:590px}.sales-section{padding:3.4rem 0}.final-grid{grid-template-columns:1fr}.example-panel{gap:1rem}.lifecycle{gap:.7rem}}
+  @media(max-width:680px){.sales-hero{padding:2rem 0}.back-link{margin-bottom:1.7rem}.hero-grid{gap:2rem}.hero-metrics{grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2rem}.hero-metrics>div{padding:.3rem .6rem}.hero-metrics>div:nth-child(odd){padding-left:0}.hero-metrics>div:nth-child(even){border:0}.benefit-grid,.assurance-grid,.price-grid,.detail-grid,.commercial-summary,.example-panel{grid-template-columns:1fr}.lifecycle{grid-template-columns:1fr;gap:.5rem}.lifecycle li{border-top:0;border-left:2px solid var(--border-strong);padding:.35rem 0 .65rem 1rem}.sample-metrics{border-left:0;border-top:1px solid var(--border);padding:1rem 0 0}.integration-row>a{margin-left:0}.appendix>summary span{float:none;display:block;margin-left:1rem}.proposal{padding:1rem}.sales-section{padding:2.8rem 0}}
+  @media(prefers-reduced-motion:reduce){.sales-page :global(*){scroll-behavior:auto!important;transition:none!important}}
+  @media print{.sales-page .proposal-nav,.sales-page .back-link,.sales-page .button-row{display:none}.sales-page .sales-section,.sales-page .sales-hero{padding:1rem 0}.sales-page .appendix{display:none}}
 </style>
