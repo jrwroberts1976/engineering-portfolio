@@ -1,7 +1,7 @@
 ---
 layout: '../../../layouts/ProposalLayout.astro'
 title: 'Monitoring Project Proposal'
-description: 'Enterprise Proxmox monitoring, incident management and operational assurance with Zabbix, Grafana and optional AI-assisted operations.'
+description: 'Enterprise infrastructure, application and business-service monitoring, incident management and operational assurance with Zabbix, Grafana and optional AI-assisted operations.'
 ---
 
 *Technical and commercial reference · December 2026*
@@ -12,7 +12,7 @@ The following sections provide the design assumptions and delivery detail behind
 
 ### Core platform
 
-The core solution runs on the customer's infrastructure, preferably in an independent management failure domain. Proxmox VE provides the infrastructure API; Zabbix collects, processes and alerts on telemetry; Grafana presents operational dashboards using the Zabbix data source; PostgreSQL retains monitoring data and application configuration. Existing customer identity, network and notification services are integrated where agreed.
+The core solution runs on the customer's infrastructure, preferably in an independent management failure domain. Where Proxmox VE is deployed, it provides the virtualisation infrastructure API; Zabbix collects, processes and alerts on telemetry; Grafana presents operational dashboards using the Zabbix data source; PostgreSQL retains monitoring data and application configuration. Existing customer identity, network and notification services are integrated where agreed.
 
 | Technology | Responsibility |
 | --- | --- |
@@ -55,6 +55,45 @@ Agree the log sources, severity filters, access permissions and retention during
 Store selected log entries in the existing Zabbix PostgreSQL history, with counts available as numeric metrics. Grafana can show error-count trends alongside CPU, memory and service health; detailed collected messages remain accessible through authorised Zabbix history views and API queries. The proposed AI integration can retrieve a time-bounded set of relevant entries using the Zabbix API, correlate them with metric history and draft evidence-led diagnostic recommendations for engineers to validate. Preserve access controls, redact sensitive information at the source or through an approved collection process, and avoid collecting credentials, personal data or full AI prompts unnecessarily.
 
 This is **selective operational log monitoring**, not comprehensive log aggregation, unrestricted full-text search or a security information and event management (SIEM) service. Only configured and retained evidence will be available for investigation. A separate log platform is not required for the core offering.
+
+### Enterprise backend service monitoring
+
+Proxmox is an infrastructure integration, not a prerequisite for the wider monitoring solution. Zabbix can monitor supported physical and virtual servers, network devices, applications and services wherever approved connectivity and monitoring interfaces are available.
+
+| Service area | Example technologies | Example checks |
+| --- | --- | --- |
+| Databases | PostgreSQL, MySQL/MariaDB, SQL Server, Oracle | Availability, connections, query latency, replication lag, capacity |
+| Web and application servers | Nginx, Apache, IIS, Tomcat, Java applications | HTTP response times, errors, service status, JVM resources where instrumented |
+| Messaging and cache | RabbitMQ, Kafka, Redis | Queue backlog, consumer health, memory and throughput |
+| Network and identity | DNS, LDAP, Active Directory, switches, load balancers | Resolution, directory availability, interface utilisation, backend health |
+| Storage and backup | Ceph, NAS, pgBackRest, existing backup platforms | Capacity, latency, failed jobs, backup age and recovery readiness evidence |
+| Containers and cloud | Docker, Kubernetes, AWS, Azure | Workload status, resource usage and approved provider metrics |
+| Websites and APIs | Internal and external HTTP/HTTPS services | Availability, latency, expected response content and certificate expiry |
+
+Use existing supported templates where suitable, with agents, HTTP/API checks, SNMP, database queries or other approved interfaces as appropriate. Exact coverage depends on product versions, permissions, instrumentation and customer requirements. Some services need additional configuration or custom integration; this is not a guarantee that every listed technology has an out-of-the-box check for every metric.
+
+### Bespoke client checks and business process monitoring
+
+Every organisation has critical applications, interfaces and scheduled processes that generic infrastructure checks cannot fully describe. We can design client-specific Zabbix checks to monitor whether an agreed business process is actually working, rather than simply whether the server is online.
+
+| Bespoke check | Illustrative alert condition | Customer value |
+| --- | --- | --- |
+| Overnight batch processing | Expected completion marker not received by 06:00 | Identify missed processing before business opening |
+| File transfer and data feeds | Expected file missing, stale or not processed within its SLA | Detect stalled customer or supplier interfaces |
+| Database business rules | Approved read-only query reports unprocessed records older than an agreed threshold | Identify a business backlog despite healthy server metrics |
+| Application API or synthetic transaction | Safe test request fails, exceeds latency target or returns unexpected content | Validate an end-to-end customer-facing function |
+| Scheduled jobs and integrations | Last successful execution too old, error count exceeds threshold or heartbeat stops | Detect silent failures in automation and interfaces |
+| Bespoke application health | Application-specific status endpoint or selected log event indicates failure | Monitor proprietary or internally developed software |
+| Business reconciliation | Agreed record counts or control totals differ beyond tolerance | Highlight data processing discrepancies for investigation |
+| Backup policy compliance | Latest successful backup is older than the agreed recovery point target | Identify backup coverage gaps; restore tests remain necessary |
+
+Implementation can use Zabbix agent UserParameters with restricted scripts, native HTTP agent items and web scenarios, approved read-only database queries, dependent items with JSON preprocessing, or trapper items for applications that publish their own health metrics. Reuse templates, discovery and macros where practical. Custom code can be maintained in optional Git and deployed through the customer's approved change process.
+
+For each bespoke check, agree the business owner, expected outcome, measurement interval, threshold, calendar or processing window, escalation route, recovery criteria and acceptance tests. Define missing or stale data separately from a confirmed healthy result. Use least-privilege credentials, timeouts, bounded query cost, non-destructive tests and minimal data collection; avoid transactions that create real orders, payments or other business side effects unless expressly approved in an isolated test process.
+
+Grafana can present business-service dashboards, Zabbix can raise actionable alerts, and proposed AI assistance can correlate relevant check results with infrastructure metrics and selected logs. Where adopted, Jira and Confluence retain incident evidence, runbooks and follow-up actions. The aim is to connect technical health to business outcomes.
+
+Agreed bespoke checks are included within the scoped implementation and monitoring optimisation engineering allowances. The number, complexity, data access and support responsibilities are agreed during discovery. Extensive custom development, specialist integrations and additional checks outside those allowances are separately quoted; the illustrative commercial totals are unchanged.
 
 ### AI design and guardrails
 
@@ -259,7 +298,7 @@ Reports include patch coverage, reboot exceptions, test outcomes, measured recov
 
 ### Indicative enterprise scope
 
-The itemised fees below support the illustrative 50-host / 500-guest planning scope. The optional HA cluster and wider DR implementation are separately scoped. AI implementation and maintenance allowances cover the agreed pilot/integration scope, not an unlimited AI service. Agreed targeted Zabbix log checks are included within implementation and monitoring optimisation allowances; additional log sources, volumes or specialist retention requirements are subject to discovery.
+The itemised fees below support the illustrative 50-host / 500-guest planning scope. The optional HA cluster and wider DR implementation are separately scoped. AI implementation and maintenance allowances cover the agreed pilot/integration scope, not an unlimited AI service. Agreed targeted Zabbix log checks, backend service templates and scoped bespoke client checks are included within implementation and monitoring optimisation allowances; additional log sources, volumes or specialist retention requirements are subject to discovery.
 
 ### Initial implementation
 
@@ -267,7 +306,7 @@ The itemised fees below support the illustrative 50-host / 500-guest planning sc
 | --- | ---: |
 | Infrastructure discovery and consultancy | £3,000 |
 | Enterprise architecture and design | £4,000 |
-| Zabbix deployment, configuration and agreed native log monitoring | £4,000 |
+| Zabbix deployment, configuration and agreed service, log and bespoke checks | £4,000 |
 | Grafana dashboards and reporting | £4,000 |
 | Proxmox API integration | £3,000 |
 | AI integration and incident analysis | £5,000 |
@@ -375,7 +414,7 @@ The customer supplies local infrastructure, connectivity, access approvals and o
 
 ### Technical references
 
-- [Proxmox VE documentation](https://pve.proxmox.com/pve-docs/) and [Zabbix Proxmox integration](https://www.zabbix.com/integrations/proxmox).
+- [Proxmox VE documentation](https://pve.proxmox.com/pve-docs/) and [Zabbix Proxmox integration](https://www.zabbix.com/integrations/proxmox), [Zabbix integrations catalogue](https://www.zabbix.com/integrations) and [Zabbix documentation](https://www.zabbix.com/documentation/current/en/manual).
 - [Zabbix requirements](https://www.zabbix.com/documentation/current/en/manual/installation/requirements), [native log monitoring](https://www.zabbix.com/documentation/current/en/manual/config/items/itemtypes/zabbix_agent/log_items), [history API](https://www.zabbix.com/documentation/current/en/manual/api/reference/history/get), [history and trends](https://www.zabbix.com/documentation/current/en/manual/config/items/history_and_trends), [proxies](https://www.zabbix.com/documentation/current/en/manual/concepts/proxy), [TimescaleDB](https://www.zabbix.com/documentation/current/en/manual/appendix/install/timescaledb), [HA](https://www.zabbix.com/documentation/current/en/manual/concepts/server/ha) and [upgrades](https://www.zabbix.com/documentation/current/en/manual/installation/upgrade).
 - [Grafana requirements](https://grafana.com/docs/grafana/latest/setup-grafana/installation/), [Zabbix data source](https://grafana.com/grafana/plugins/alexanderzobnin-zabbix-app/), [HA](https://grafana.com/docs/grafana/latest/setup-grafana/set-up-for-high-availability/), [alerting HA](https://grafana.com/docs/grafana/latest/alerting/set-up/configure-high-availability/) and [upgrade guide](https://grafana.com/docs/grafana/latest/upgrade-guide/).
 - [PostgreSQL version support](https://www.postgresql.org/support/versioning/) and [upgrade guidance](https://www.postgresql.org/docs/current/upgrading.html).

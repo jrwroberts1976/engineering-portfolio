@@ -3,7 +3,7 @@ import BaseLayout from './BaseLayout.astro';
 const { frontmatter } = Astro.props;
 
 const benefits = [
-  { number: '01', title: 'See the whole estate', body: 'Bring Proxmox clusters, hypervisors, virtual machines and containers into a single operational view. Zabbix agents add operating-system metrics, application checks and targeted log evidence.', link: '#zabbix-agents-visibility-inside-the-operating-system', label: 'Explore monitoring coverage' },
+  { number: '01', title: 'See the whole estate', body: 'Monitor Proxmox, physical servers, backend services and critical business processes in one operational view. Standard templates and bespoke client checks extend visibility beyond infrastructure.', link: '#enterprise-backend-service-monitoring', label: 'Explore monitoring coverage' },
   { number: '02', title: 'Restore services with confidence', body: 'Move from an actionable alert to investigation, controlled recovery and a documented incident wash-up. Proposed AI assistance helps engineers interpret the evidence.', link: '#from-initial-alert-to-incident-wash-up', label: 'Explore incident management' },
   { number: '03', title: 'Build operational resilience', body: 'Keep the platform maintained, review patch compliance and demonstrate recoverability through planned resilience and disaster recovery exercises.', link: '#operational-support-resilience-patching-and-disaster-recovery', label: 'Explore operational support' },
 ];
@@ -15,6 +15,7 @@ const lifecycle = [
   { title: 'Improve', body: 'Wash-up, corrective actions and updated runbooks.' },
 ];
 const detailLinks = [
+  { title: 'Backend services & bespoke checks', body: 'Databases, applications, APIs, batch jobs and client-specific business checks.', href: '#bespoke-client-checks-and-business-process-monitoring' },
   { title: 'Native log monitoring', body: 'Targeted application and OS logs without another platform.', href: '#native-zabbix-log-monitoring' },
   { title: 'Architecture & agents', body: 'Proxmox API, agents, native log monitoring and AI investigation.', href: '#architecture-and-ai-integration' },
   { title: 'Technical specifications', body: 'Component sizing, PostgreSQL, storage and backup design.', href: '#technical-specification-and-database-architecture' },
@@ -35,7 +36,7 @@ const detailLinks = [
           <div>
             <p class="eyebrow">Enterprise monitoring &amp; operational assurance</p>
             <h1>Know sooner.<br/><span>Recover faster.</span><br/>Operate with confidence.</h1>
-            <p class="hero-copy">A locally hosted monitoring and incident management solution for Proxmox environments. Combine reliable infrastructure visibility, engineering support and optional AI-assisted investigation, from the first alert to the final incident review.</p>
+            <p class="hero-copy">A locally hosted monitoring and incident management solution for enterprise infrastructure, applications and business services, including Proxmox environments. Combine reliable infrastructure visibility, engineering support and optional AI-assisted investigation, from the first alert to the final incident review.</p>
             <div class="button-row">
               <a class="button button-primary" href="/contact/">Discuss your requirements</a>
               <a class="button button-secondary" href="#investment">Explore the proposal</a>
@@ -44,8 +45,8 @@ const detailLinks = [
           </div>
           <figure class="system-figure" aria-labelledby="architecture-caption">
             <div class="figure-head"><span class="figure-label">THE SOLUTION AT A GLANCE</span><span class="status-dot">Locally hosted</span></div>
-            <div class="diagram-box"><strong>Proxmox estate</strong><small>Clusters · hosts · VMs · containers</small></div>
-            <div class="diagram-line"><span>API + Zabbix agents</span></div>
+            <div class="diagram-box"><strong>Customer IT estate</strong><small>Proxmox · servers · applications · business processes</small></div>
+            <div class="diagram-line"><span>API · agents · bespoke checks</span></div>
             <div class="diagram-row">
               <div class="diagram-box core"><strong>Zabbix</strong><small>Metrics · logs · alerts</small></div>
               <div class="diagram-box"><strong>Grafana</strong><small>Visualise · analyse</small></div>
