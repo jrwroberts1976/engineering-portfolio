@@ -93,16 +93,8 @@ const detailLinks = [
         <ol class="lifecycle">
           {lifecycle.map((step, i) => <li><span class="life-number">{String(i+1).padStart(2,'0')}</span><h3>{step.title}</h3><p>{step.body}</p></li>)}
         </ol>
-        <div class="example-panel">
-          <div><p class="eyebrow">Illustrative use case</p><h3>A runaway AI workload threatens neighbouring services.</h3><p>Zabbix detects sustained resource pressure. Grafana shows the affected VM and hypervisor. Native Zabbix log monitoring captures selected query-timeout warnings and errors. Proposed AI analysis correlates those entries with guest process metrics to suggest a cause. Engineers validate and approve recovery, then confirm service health and document preventative actions.</p><a class="inline-link" href="#example-runaway-ai-query">Read the full worked example →</a></div>
-          <div class="sample-metrics" aria-label="Hypothetical example values">
-            <span class="sample-label">Example data · not live telemetry</span>
-            <div><span>Guest CPU</span><strong>98%</strong><div class="meter"><i style="width:98%"></i></div></div>
-            <div><span>Hypervisor CPU</span><strong>95%</strong><div class="meter"><i style="width:95%"></i></div></div>
-            <small>Example trigger: above 90% for 10 minutes.</small>
-          </div>
-        </div>
         <div class="integration-row"><div><strong>Jira</strong><span>Incidents &amp; actions</span></div><div><strong>Confluence</strong><span>Runbooks &amp; wash-ups</span></div><div><strong>Git</strong><span>Reviewed engineering changes</span></div><a class="inline-link" href="#jira-and-confluence-integration">Explore optional integrations →</a></div>
+        <p class="incident-example-link"><a class="inline-link" href="#example-runaway-ai-query">Explore a worked incident example →</a></p>
       </div>
     </section>
 
@@ -225,11 +217,8 @@ const detailLinks = [
   .lifecycle{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;padding:0;margin:2rem 0 2.25rem}
   .lifecycle li{border-top:2px solid var(--border-strong);padding-top:1rem}
   .life-number{font-size:.75rem;font-weight:800;color:var(--accent)}.lifecycle h3{margin:.25rem 0;font-size:1.15rem}.lifecycle p{color:var(--text-muted);font-size:.86rem;line-height:1.55;margin:.2rem 0}
-  .example-panel{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr);gap:2rem;align-items:center;padding:1.6rem;border:1px solid var(--border-strong);border-radius:15px;background:var(--background-soft)}
-  .example-panel h3{font-size:1.55rem;line-height:1.25;letter-spacing:-.025em;margin:.3rem 0 .8rem}.example-panel p:not(.eyebrow){color:var(--text-muted);font-size:.96rem}
-  .sample-metrics{display:grid;gap:.9rem;border-left:1px solid var(--border);padding-left:1.4rem}
-  .sample-label,.sample-metrics small{font-size:.72rem;color:var(--quiet)}.sample-metrics>div{display:grid;grid-template-columns:1fr auto;gap:.35rem;align-items:baseline}.sample-metrics>div>span{color:var(--text-muted);font-size:.86rem}.sample-metrics strong{color:#ffbc81;font-size:1.35rem;line-height:1.2}.meter{height:6px;border-radius:8px;background:rgba(255,255,255,.1);grid-column:1/-1;overflow:hidden}.meter i{display:block;height:100%;background:#e4a06b;border-radius:8px}
   .integration-row{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;margin-top:1.5rem}.integration-row>div{display:grid;gap:.05rem}.integration-row strong{font-size:.93rem}.integration-row span{color:var(--quiet);font-size:.78rem}.integration-row>a{margin-left:auto}
+  .incident-example-link{margin:1.1rem 0 0}
   .boundary-note{margin-top:1.3rem;border-left:3px solid var(--accent);padding:.8rem 1.15rem;background:rgba(93,184,255,.055)}.boundary-note p{margin:.3rem 0;color:var(--text-muted);font-size:.9rem}
   .price-card{display:grid;align-content:start;gap:.6rem;padding:1.6rem;border:1px solid var(--border);border-radius:14px;background:var(--background-soft)}.primary-price{border-color:var(--accent)}
   .price-card p{margin:0;font-size:.88rem;font-weight:700;color:var(--text-muted)}.price-card>strong{font-size:clamp(2rem,3.5vw,2.85rem);letter-spacing:-.055em;line-height:1.25}.price-card>span{font-size:.9rem;color:var(--text-muted)}
@@ -248,8 +237,8 @@ const detailLinks = [
   .proposal :global(blockquote){border-left:3px solid var(--primary);padding:.5rem 1rem;margin:1.4rem 0;background:var(--surface)}
   .proposal :global(ul),.proposal :global(ol){padding-left:1.4rem}
   .sales-final{border-top:1px solid var(--border-strong);background:linear-gradient(130deg,rgba(36,146,232,.12),transparent 70%)}.final-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center}.final-grid h2{margin:0}.final-grid p:not(.eyebrow){color:var(--text-muted);max-width:760px}
-  @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.system-figure{max-width:590px}.sales-section{padding:3.4rem 0}.final-grid{grid-template-columns:1fr}.example-panel{gap:1rem}.lifecycle{gap:.7rem}}
-  @media(max-width:680px){.sales-hero{padding:2rem 0}.back-link{margin-bottom:1.7rem}.hero-grid{gap:2rem}.hero-metrics{grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2rem}.hero-metrics>div{padding:.3rem .6rem}.hero-metrics>div:nth-child(odd){padding-left:0}.hero-metrics>div:nth-child(even){border:0}.benefit-grid,.assurance-grid,.price-grid,.detail-grid,.commercial-summary,.example-panel{grid-template-columns:1fr}.lifecycle{grid-template-columns:1fr;gap:.5rem}.lifecycle li{border-top:0;border-left:2px solid var(--border-strong);padding:.35rem 0 .65rem 1rem}.sample-metrics{border-left:0;border-top:1px solid var(--border);padding:1rem 0 0}.integration-row>a{margin-left:0}.appendix>summary span{float:none;display:block;margin-left:1rem}.proposal{padding:1rem}.sales-section{padding:2.8rem 0}}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.system-figure{max-width:590px}.sales-section{padding:3.4rem 0}.final-grid{grid-template-columns:1fr}.lifecycle{gap:.7rem}}
+  @media(max-width:680px){.sales-hero{padding:2rem 0}.back-link{margin-bottom:1.7rem}.hero-grid{gap:2rem}.hero-metrics{grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2rem}.hero-metrics>div{padding:.3rem .6rem}.hero-metrics>div:nth-child(odd){padding-left:0}.hero-metrics>div:nth-child(even){border:0}.benefit-grid,.assurance-grid,.price-grid,.detail-grid,.commercial-summary{grid-template-columns:1fr}.lifecycle{grid-template-columns:1fr;gap:.5rem}.lifecycle li{border-top:0;border-left:2px solid var(--border-strong);padding:.35rem 0 .65rem 1rem}.integration-row>a{margin-left:0}.appendix>summary span{float:none;display:block;margin-left:1rem}.proposal{padding:1rem}.sales-section{padding:2.8rem 0}}
   @media(prefers-reduced-motion:reduce){.sales-page :global(*){scroll-behavior:auto!important;transition:none!important}}
   @media print{.sales-page .proposal-nav,.sales-page .back-link,.sales-page .button-row{display:none}.sales-page .sales-section,.sales-page .sales-hero{padding:1rem 0}.sales-page .appendix{display:none}}
 </style>

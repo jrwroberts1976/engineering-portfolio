@@ -184,7 +184,7 @@ Protect branches, require peer review, tests and approved CI/CD changes, and kee
 
 ### Example: runaway AI query
 
-A single illustrative incident connects the complete process. The sample metrics in the customer overview are hypothetical, not live evidence or a promised SLA.
+This worked example demonstrates how the proposed monitoring and incident-management capabilities could operate together. The scenario and metrics below are hypothetical, not live evidence or a promised SLA.
 
 | Time | Evidence and response |
 | --- | --- |
