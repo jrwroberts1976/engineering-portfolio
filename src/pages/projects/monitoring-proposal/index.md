@@ -17,8 +17,8 @@ The core solution runs on the customer's infrastructure, preferably in an indepe
 | Technology | Responsibility |
 | --- | --- |
 | Proxmox VE | Read-only REST API discovery of clusters, hypervisors, QEMU guests and LXC containers; resource, storage, availability and cluster metrics where exposed. |
-| Zabbix | Data collection, templates, thresholds, dependencies, event correlation, escalation, history and availability monitoring. |
-| Zabbix agents | Deeper OS and selected application visibility on approved Linux/Windows systems. |
+| Zabbix | Data collection, targeted log monitoring, templates, thresholds, dependencies, event correlation, escalation, history and availability monitoring. |
+| Zabbix agents | Deeper OS and selected application visibility, including configured file and Windows Event Log checks, on approved Linux/Windows systems. |
 | Grafana | Service dashboards, operational trends, capacity planning and management reporting. |
 | PostgreSQL | Durable monitoring data and separate application configuration databases. |
 | Optional integration service | Incident mapping, deduplication, retries, workflow state and approved AI/ITSM API calls. |
@@ -38,6 +38,23 @@ Use dedicated least-privilege Proxmox API tokens and encrypted transport. Monito
 Deploy supported Zabbix Agent or Agent 2 packages through approved provisioning and configuration management, including optional Git-managed Infrastructure as Code. Agents may also be installed on approved hypervisors and physical servers. Active checks connect to the server/proxy (normally TCP 10051); passive checks are requested by the server/proxy (normally TCP 10050). Use scoped firewall rules, TLS certificates or PSKs, least privilege and restricted custom checks. Arbitrary remote commands are not needed for routine monitoring.
 
 Use controlled auto-registration and template assignment, map discovery and registration to stable guest identities, and monitor agent availability and data freshness. Optional proxies collect and buffer metrics near remote sites or segmented networks, subject to configured retention. Where agents are prohibited, use API-based monitoring and approved agentless checks, accepting reduced OS visibility.
+
+### Native Zabbix log monitoring
+
+The core solution includes targeted application and operating-system log monitoring using the existing Zabbix agents. This adds diagnostic evidence without introducing a separate log platform, additional database service or mandatory software licence fee.
+
+| Native active-check item | Purpose |
+| --- | --- |
+| `log[]` / `logrt[]` | Collect selected matching messages from regular and rotating log files. |
+| `log.count[]` / `logrt.count[]` | Count matching entries, such as repeated errors, without storing every matching message. |
+| `eventlog[]` | Collect selected Windows Event Log entries, using supported event filters. |
+| Triggers and dependencies | Alert on defined error patterns, critical messages or error-rate thresholds and associate them with the affected service. |
+
+Agree the log sources, severity filters, access permissions and retention during discovery. Typical use cases include application exceptions, query timeouts, failed database connections, backup errors, service crashes and Proxmox operational errors. Linux journal-only services require an approved readable log export or suitable integration; an agent does not automatically collect every system journal or container log. Configure active checks, rotation handling, timestamps and bounded collection rates; test representative errors and monitor unsupported items and collection gaps.
+
+Store selected log entries in the existing Zabbix PostgreSQL history, with counts available as numeric metrics. Grafana can show error-count trends alongside CPU, memory and service health; detailed collected messages remain accessible through authorised Zabbix history views and API queries. The proposed AI integration can retrieve a time-bounded set of relevant entries using the Zabbix API, correlate them with metric history and draft evidence-led diagnostic recommendations for engineers to validate. Preserve access controls, redact sensitive information at the source or through an approved collection process, and avoid collecting credentials, personal data or full AI prompts unnecessarily.
+
+This is **selective operational log monitoring**, not comprehensive log aggregation, unrestricted full-text search or a security information and event management (SIEM) service. Only configured and retained evidence will be available for investigation. A separate log platform is not required for the core offering.
 
 ### AI design and guardrails
 
@@ -93,7 +110,7 @@ Consider a supported TimescaleDB extension if benchmarking justifies partitionin
 | Hourly numeric trends at 90 bytes/row | 43 GB |
 | Initial database volume | 500 GB–1 TB usable |
 
-Calculation: 55,000 ÷ 60 × 86,400 × 30 × 90 bytes for history; 55,000 × 24 × 365 × 90 bytes for trends. This simplified uncompressed numeric example excludes variable row sizes, text/log volumes, indexes, events, WAL, maintenance space, replicas and backups. Benchmark actual storage growth and use selective log collection.
+Calculation: 55,000 ÷ 60 × 86,400 × 30 × 90 bytes for history; 55,000 × 24 × 365 × 90 bytes for trends. This simplified uncompressed numeric example excludes variable row sizes, text/log volumes, indexes, events, WAL, maintenance space, replicas and backups. Benchmark actual storage growth separately for selected log history. For example, 500 guests retaining 100 matching entries per day at an assumed 500 bytes per entry for 30 days would add approximately 750 MB of raw record data before database/index overhead; actual message lengths, event bursts, retention and write rates must be measured. Use error-count items where individual messages are not needed. The 500 GB–1 TB allocation remains an initial estimate, not a guarantee.
 
 ### Supporting infrastructure and recovery
 
@@ -134,7 +151,7 @@ A single illustrative incident connects the complete process. The sample metrics
 | --- | --- |
 | 10:00 | Zabbix detects sustained guest CPU at 98% and hypervisor CPU at 95%, above the example 90%/10-minute threshold. Other guests may be affected. |
 | 10:03 | Grafana shows contention and the historical baseline. Jira incident INC-1042 is created or enriched and the service desk establishes impact and ownership. |
-| 10:07 | Agent process metrics and application logs/request identifiers support AI-assisted investigation. Engineers check deployment history and relevant Confluence runbooks, then validate whether a runaway query is responsible. |
+| 10:07 | Zabbix retrieves configured application log matches, such as repeated query-timeout warnings and a hypothetical failed timeout handler, alongside agent process metrics and request identifiers where available. AI suggests the timeout mechanism as a possible contributing cause; engineers verify it using application evidence, deployment history and runbooks. |
 | 10:12 | An authorised operator cancels the request using approved guest/application controls. Resource limits or eligible workload migration are alternative recovery options where appropriate. Jira records actions and approvals. |
 | 10:20 | Zabbix, Grafana and service checks validate recovery. The service owner confirms application operation. |
 | Wash-up | Confluence records the timeline, impact, confirmed cause or evidence gaps, restoration and lessons learned. Jira assigns preventive actions for query timeouts, resource limits, alert tuning and runbook updates. |
@@ -242,7 +259,7 @@ Reports include patch coverage, reboot exceptions, test outcomes, measured recov
 
 ### Indicative enterprise scope
 
-The itemised fees below support the illustrative 50-host / 500-guest planning scope. The optional HA cluster and wider DR implementation are separately scoped. AI implementation and maintenance allowances cover the agreed pilot/integration scope, not an unlimited AI service.
+The itemised fees below support the illustrative 50-host / 500-guest planning scope. The optional HA cluster and wider DR implementation are separately scoped. AI implementation and maintenance allowances cover the agreed pilot/integration scope, not an unlimited AI service. Agreed targeted Zabbix log checks are included within implementation and monitoring optimisation allowances; additional log sources, volumes or specialist retention requirements are subject to discovery.
 
 ### Initial implementation
 
@@ -250,7 +267,7 @@ The itemised fees below support the illustrative 50-host / 500-guest planning sc
 | --- | ---: |
 | Infrastructure discovery and consultancy | £3,000 |
 | Enterprise architecture and design | £4,000 |
-| Zabbix deployment and configuration | £4,000 |
+| Zabbix deployment, configuration and agreed native log monitoring | £4,000 |
 | Grafana dashboards and reporting | £4,000 |
 | Proxmox API integration | £3,000 |
 | AI integration and incident analysis | £5,000 |
@@ -359,6 +376,6 @@ The customer supplies local infrastructure, connectivity, access approvals and o
 ### Technical references
 
 - [Proxmox VE documentation](https://pve.proxmox.com/pve-docs/) and [Zabbix Proxmox integration](https://www.zabbix.com/integrations/proxmox).
-- [Zabbix requirements](https://www.zabbix.com/documentation/current/en/manual/installation/requirements), [history and trends](https://www.zabbix.com/documentation/current/en/manual/config/items/history_and_trends), [proxies](https://www.zabbix.com/documentation/current/en/manual/concepts/proxy), [TimescaleDB](https://www.zabbix.com/documentation/current/en/manual/appendix/install/timescaledb), [HA](https://www.zabbix.com/documentation/current/en/manual/concepts/server/ha) and [upgrades](https://www.zabbix.com/documentation/current/en/manual/installation/upgrade).
+- [Zabbix requirements](https://www.zabbix.com/documentation/current/en/manual/installation/requirements), [native log monitoring](https://www.zabbix.com/documentation/current/en/manual/config/items/itemtypes/zabbix_agent/log_items), [history API](https://www.zabbix.com/documentation/current/en/manual/api/reference/history/get), [history and trends](https://www.zabbix.com/documentation/current/en/manual/config/items/history_and_trends), [proxies](https://www.zabbix.com/documentation/current/en/manual/concepts/proxy), [TimescaleDB](https://www.zabbix.com/documentation/current/en/manual/appendix/install/timescaledb), [HA](https://www.zabbix.com/documentation/current/en/manual/concepts/server/ha) and [upgrades](https://www.zabbix.com/documentation/current/en/manual/installation/upgrade).
 - [Grafana requirements](https://grafana.com/docs/grafana/latest/setup-grafana/installation/), [Zabbix data source](https://grafana.com/grafana/plugins/alexanderzobnin-zabbix-app/), [HA](https://grafana.com/docs/grafana/latest/setup-grafana/set-up-for-high-availability/), [alerting HA](https://grafana.com/docs/grafana/latest/alerting/set-up/configure-high-availability/) and [upgrade guide](https://grafana.com/docs/grafana/latest/upgrade-guide/).
 - [PostgreSQL version support](https://www.postgresql.org/support/versioning/) and [upgrade guidance](https://www.postgresql.org/docs/current/upgrading.html).

@@ -3,19 +3,20 @@ import BaseLayout from './BaseLayout.astro';
 const { frontmatter } = Astro.props;
 
 const benefits = [
-  { number: '01', title: 'See the whole estate', body: 'Bring Proxmox clusters, hypervisors, virtual machines and containers into a single operational view. Zabbix agents add operating-system and application evidence.', link: '#zabbix-agents-visibility-inside-the-operating-system', label: 'Explore monitoring coverage' },
+  { number: '01', title: 'See the whole estate', body: 'Bring Proxmox clusters, hypervisors, virtual machines and containers into a single operational view. Zabbix agents add operating-system metrics, application checks and targeted log evidence.', link: '#zabbix-agents-visibility-inside-the-operating-system', label: 'Explore monitoring coverage' },
   { number: '02', title: 'Restore services with confidence', body: 'Move from an actionable alert to investigation, controlled recovery and a documented incident wash-up. Proposed AI assistance helps engineers interpret the evidence.', link: '#from-initial-alert-to-incident-wash-up', label: 'Explore incident management' },
   { number: '03', title: 'Build operational resilience', body: 'Keep the platform maintained, review patch compliance and demonstrate recoverability through planned resilience and disaster recovery exercises.', link: '#operational-support-resilience-patching-and-disaster-recovery', label: 'Explore operational support' },
 ];
 const lifecycle = [
   { title: 'Detect', body: 'Zabbix identifies an issue.' },
-  { title: 'Understand', body: 'Grafana and guest telemetry establish context.' },
+  { title: 'Understand', body: 'Grafana, guest metrics and selected logs establish context.' },
   { title: 'Respond', body: 'Teams investigate, escalate and approve recovery.' },
   { title: 'Validate', body: 'Monitoring and service checks confirm recovery.' },
   { title: 'Improve', body: 'Wash-up, corrective actions and updated runbooks.' },
 ];
 const detailLinks = [
-  { title: 'Architecture & agents', body: 'Proxmox API, operating-system agents and AI investigation.', href: '#architecture-and-ai-integration' },
+  { title: 'Native log monitoring', body: 'Targeted application and OS logs without another platform.', href: '#native-zabbix-log-monitoring' },
+  { title: 'Architecture & agents', body: 'Proxmox API, agents, native log monitoring and AI investigation.', href: '#architecture-and-ai-integration' },
   { title: 'Technical specifications', body: 'Component sizing, PostgreSQL, storage and backup design.', href: '#technical-specification-and-database-architecture' },
   { title: 'Incident lifecycle', body: 'From initial alert to restoration and incident wash-up.', href: '#from-initial-alert-to-incident-wash-up' },
   { title: 'Jira, Confluence & Git', body: 'Optional service management and engineering integrations.', href: '#jira-and-confluence-integration' },
@@ -46,7 +47,7 @@ const detailLinks = [
             <div class="diagram-box"><strong>Proxmox estate</strong><small>Clusters · hosts · VMs · containers</small></div>
             <div class="diagram-line"><span>API + Zabbix agents</span></div>
             <div class="diagram-row">
-              <div class="diagram-box core"><strong>Zabbix</strong><small>Collect · detect · alert</small></div>
+              <div class="diagram-box core"><strong>Zabbix</strong><small>Metrics · logs · alerts</small></div>
               <div class="diagram-box"><strong>Grafana</strong><small>Visualise · analyse</small></div>
             </div>
             <div class="diagram-line"><span>Operational evidence</span></div>
@@ -92,7 +93,7 @@ const detailLinks = [
           {lifecycle.map((step, i) => <li><span class="life-number">{String(i+1).padStart(2,'0')}</span><h3>{step.title}</h3><p>{step.body}</p></li>)}
         </ol>
         <div class="example-panel">
-          <div><p class="eyebrow">Illustrative use case</p><h3>A runaway AI workload threatens neighbouring services.</h3><p>Zabbix detects sustained resource pressure. Grafana shows the affected VM and hypervisor. Proposed AI analysis combines guest process telemetry and available application evidence to suggest a cause. Engineers validate and approve recovery, then confirm service health and document preventative actions.</p><a class="inline-link" href="#example-runaway-ai-query">Read the full worked example →</a></div>
+          <div><p class="eyebrow">Illustrative use case</p><h3>A runaway AI workload threatens neighbouring services.</h3><p>Zabbix detects sustained resource pressure. Grafana shows the affected VM and hypervisor. Native Zabbix log monitoring captures selected query-timeout warnings and errors. Proposed AI analysis correlates those entries with guest process metrics to suggest a cause. Engineers validate and approve recovery, then confirm service health and document preventative actions.</p><a class="inline-link" href="#example-runaway-ai-query">Read the full worked example →</a></div>
           <div class="sample-metrics" aria-label="Hypothetical example values">
             <span class="sample-label">Example data · not live telemetry</span>
             <div><span>Guest CPU</span><strong>98%</strong><div class="meter"><i style="width:98%"></i></div></div>
