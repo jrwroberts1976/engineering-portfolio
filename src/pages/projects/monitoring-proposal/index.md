@@ -39,6 +39,7 @@ The value is in the integration, engineering, operational design and ongoing ser
 - [Jira and Confluence integration](#jira-and-confluence-integration)
 - [Optional Git integration](#optional-git-integration)
 - [Operational support, resilience, patching and disaster recovery](#operational-support-resilience-patching-and-disaster-recovery)
+- [Optional high-availability clustering for 24/7 BAU coverage](#optional-high-availability-clustering-for-247-bau-coverage)
 - [Commercial proposal and hosting costs](#commercial-proposal)
 - [Governance, risk and delivery](#governance-risk-and-delivery)
 
@@ -199,7 +200,7 @@ This is a simplified uncompressed numeric-data example: 55,000 ÷ 60 × 86,400 �
 ### Deployment, resilience and supporting services
 
 - Use supported Linux server operating systems, DNS, time synchronisation, TLS certificates and a customer-approved reverse proxy or load balancer. Synchronised timestamps are essential for incident correlation.
-- Separate the monitoring management plane from monitored cluster failure domains where possible. For HA, design Zabbix server failover, redundant frontends and Grafana instances, load balancing and PostgreSQL replication/failover; the table above is for one central deployment, not an HA pair.
+- Separate the monitoring management plane from monitored cluster failure domains where possible. For optional BAU high availability, design Zabbix server failover, redundant frontends and Grafana instances, load balancing and PostgreSQL replication/failover; the table above is for one central deployment, not an HA pair. Local HA does not replace independent disaster recovery.
 - Use PostgreSQL-aware backups (for example pgBackRest with full/incremental backups and WAL archiving), an independent backup target, defined retention and tested point-in-time recovery. Back up service configurations and Grafana/Zabbix metadata as well.
 - Monitor database capacity, storage latency, connections, replication lag, Zabbix queues and collection throughput, proxy buffers and integration health. Validate recovery objectives and alert delivery during planned failure tests.
 - Start with the core Zabbix/Grafana/PostgreSQL platform. Introduce agents and proxies according to workload coverage, followed by optional AI, Jira, Confluence and Git integrations. A local AI model must be sized independently based on model, context length, concurrency and CPU/GPU/VRAM needs; it must not be allowed to starve the monitoring platform.
@@ -394,6 +395,77 @@ The value is not simply knowing when something has gone wrong. It is helping tea
 
 The proposed service extends beyond initial implementation and incident response. We can support the customer's ongoing operational assurance programme, helping maintain the monitoring platform, assess infrastructure readiness, coordinate controlled maintenance and demonstrate that recovery arrangements work in practice. Zabbix and Grafana provide measurable before-and-after evidence throughout these activities.
 
+### Optional high-availability clustering for 24/7 BAU coverage
+
+For organisations requiring continuous operational monitoring, we propose an optional locally hosted high-availability (HA) cluster designed to maintain monitoring, dashboards and alerting during routine business-as-usual (BAU) maintenance and recoverable individual component failures.
+
+**The design objective is zero planned service downtime during supported rolling OS patching and routine maintenance. This is a target to be demonstrated through acceptance testing, not an unconditional guarantee of zero interruption or zero monitoring data loss.**
+
+#### Proposed clustered architecture
+
+| Component | HA design |
+| --- | --- |
+| Proxmox hosting | Distribute redundant monitoring VMs across separate physical hypervisors using appropriate anti-affinity, quorum, fencing and reserved failover capacity. |
+| Zabbix server | Two or more native HA nodes sharing a highly available database; one active server and standby nodes ready to take over. |
+| Zabbix frontend | At least two web frontends behind redundant health-checked load balancing. |
+| Grafana | Two or more Grafana instances sharing a PostgreSQL backend and consistent configuration, behind redundant load balancing. |
+| PostgreSQL | Primary and standby database instances with replication, controlled failover and an independently placed quorum mechanism where required. |
+| Agent and proxy collection | Configure supported HA endpoints and use proxy buffering or agent buffering where appropriate; validate collection continuity and alert delivery. |
+| Optional integration service | Redundant workers and durable event state with idempotent retries to avoid duplicate incident tickets or AI processing. |
+
+```text
+           Zabbix agents / Proxmox API / proxies
+                           |
+                 HA collection endpoints
+                           |
+         +-----------------+-----------------+
+         |                                   |
+  Proxmox host A                      Proxmox host B
+  Zabbix active                       Zabbix standby
+  Web frontend A                      Web frontend B
+  Grafana A                           Grafana B
+         |                                   |
+         +---------- Database endpoint ------+
+                           |
+           PostgreSQL primary <--> standby
+                           |
+              Quorum / failover controls
+                           |
+             Redundant user access endpoints
+```
+
+The diagram is a logical overview; quorum services, load balancers and database nodes require suitable independent placement and failure-domain design. PostgreSQL remains a critical shared dependency and must not be left as a single point of failure. Where Grafana alerting is used alongside Zabbix, configure and test alerting HA and deduplication separately. Every surviving component must be sized to handle the full required workload during maintenance or failover.
+
+#### Rolling patching with a zero planned downtime objective
+
+1. Confirm cluster health, database replication, quorum, available capacity, recent recoverable backups and successful synthetic monitoring and notification checks.
+2. Drain one redundant frontend or Grafana node from the load balancer, patch and reboot it, validate health and return it to service before proceeding with its peer.
+3. Patch the standby Zabbix node and verify it is healthy; perform an approved controlled handover, validate collection and alert processing, then patch the former active node.
+4. Patch the database standby, verify replication and perform a controlled switchover where required. Patch the former primary and re-establish redundancy.
+5. If patching the underlying Proxmox hosts, evacuate eligible workloads using supported migration procedures where applicable, retain quorum and patch one host at a time.
+6. Validate dashboards, API availability, monitoring data freshness, trigger evaluation, notification delivery and incident integrations throughout. Stop or roll back the change if agreed tolerances are exceeded.
+
+Routine rolling OS patching is the intended use case. Zabbix active/standby handover and database promotion can introduce brief processing or connection interruptions; buffering and retries can mitigate some gaps but do not guarantee uninterrupted alert evaluation. Major application upgrades, database schema changes and other incompatible changes may require a separately agreed maintenance outage. Demonstrate service-level continuity, maximum acceptable alert delay and data-gap tolerances in representative acceptance tests before agreeing contractual availability targets.
+
+#### BAU high availability is not disaster recovery
+
+| BAU event | HA clustering coverage |
+| --- | --- |
+| Planned OS patching and reboot of one redundant node | Designed to maintain service through a rolling maintenance procedure. |
+| Failure of one eligible application node or physical hypervisor | Designed for local failover, subject to quorum, capacity and healthy dependencies. |
+| Failure of one database node or load-balancer instance | Designed for controlled local failover where redundancy is implemented and tested. |
+| Complete site outage, fire, flood or loss of shared power/network/storage | Not covered by local HA clustering alone. |
+| Database corruption, accidental deletion or a destructive cyber incident | Not covered by replication or clustering alone; independent recoverable backups and recovery procedures are required. |
+| Multiple simultaneous failures beyond design tolerance | Not guaranteed; separate recovery arrangements apply. |
+
+**This clustering option is specifically for BAU operational continuity. It is not a disaster recovery solution.** A separately designed DR capability requires independent failure domains, recoverable backups, documented recovery procedures, agreed RTO/RPO and tested restoration or failover arrangements. Replication can propagate corruption or deletion and is not a replacement for backup.
+
+#### Commercial and support considerations
+
+The HA option requires additional compute, memory, storage, redundancy engineering and acceptance testing. Final sizing, implementation charges and ongoing support scope will be agreed during discovery; the standalone resource estimates do not include HA replicas. Automated 24/7 monitoring coverage is distinct from 24/7 human engineering support, which requires the separately agreed premium support arrangement.
+
+References: [Zabbix native HA](https://www.zabbix.com/documentation/current/en/manual/concepts/server/ha), [Grafana HA](https://grafana.com/docs/grafana/latest/setup-grafana/set-up-for-high-availability/) and [Grafana alerting HA](https://grafana.com/docs/grafana/latest/alerting/set-up/configure-high-availability/).
+
 ### Resilience testing
 
 Resilience testing establishes whether infrastructure and services can withstand component failure and continue operating or recover within agreed tolerances.
@@ -514,6 +586,7 @@ Indicative totals assume unchanged scope and pricing; no inflation adjustment is
 | Service | Standard | Premium |
 | --- | --- | --- |
 | Automated monitoring | 24/7 | 24/7 |
+| BAU high-availability clustering | Optional, separately scoped | Optional, separately scoped |
 | Human technical support | Business hours | 24/7 proposed |
 | Critical incident response target | 4 business hours | 1 hour proposed |
 | Operational reviews | Monthly | Weekly |
