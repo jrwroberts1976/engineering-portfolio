@@ -29,6 +29,10 @@ const links: Array<{
     label: 'Projects',
   },
   {
+    href: '/consultancy/',
+    label: 'Consultancy',
+  },
+  {
     href: '/lab/',
     label: 'Engineering Lab',
   },
@@ -60,9 +64,22 @@ const links: Array<{
   },
 ];
 
-const isActive = (href: string) =>
-  currentPath === href ||
-  currentPath.startsWith(href);
+// Commercial proposals retain their original URLs for existing shared links.
+const consultancyRoutes = [
+  "/projects/monitoring-proposal",
+  "/projects/cloud-monitoring-proposal",
+  "/projects/saas-monitoring-proposal",
+  "/projects/cpanel-monitoring-proposal",
+  "/projects/disaster-recovery-consultancy"
+];
+const isConsultancyPage = currentPath === '/consultancy' || currentPath.startsWith('/consultancy/') ||
+  consultancyRoutes.some(route => currentPath === route || currentPath.startsWith(route + '/'));
+
+const isActive = (href: string) => {
+  if (href === '/consultancy/') return isConsultancyPage;
+  if (href === '/projects/' && isConsultancyPage) return false;
+  return currentPath === href || currentPath === href.replace(/\/$/, '') || currentPath.startsWith(href);
+};
 ---
 
 <header class="site-header">
@@ -184,7 +201,7 @@ const isActive = (href: string) =>
     content: "";
   }
 
-  @media (max-width: 1050px) {
+  @media (max-width: 1280px) {
     .header-inner {
       align-items: flex-start;
       flex-direction: column;
