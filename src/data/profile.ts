@@ -241,7 +241,7 @@ export const careerJourney: CareerStage[] = [
     period: '2025–Present',
     title: 'Third Line Product Support Technician — Appello Group',
     description:
-      'Provides third-line escalation for complex incidents and service requests, coordinating technical investigation across teams, restoring services within SLA and supporting the development of first- and second-line engineers. Installed, configured and administered Grafana and Zabbix monitoring platforms, designed a disaster recovery plan and completed an AWS account migration.',
+      'Provides third-line escalation for complex incidents and service requests, coordinating technical investigation across teams, restoring services within SLA and supporting the development of first- and second-line engineers. Installed, configured and administered Grafana and Zabbix monitoring platforms, designed a disaster recovery plan and completed an AWS account migration. Integrated AI-assisted workflows into monitoring, disaster recovery planning and AWS migration activities to support technical analysis, troubleshooting, documentation and implementation.',
   },
 
   {
