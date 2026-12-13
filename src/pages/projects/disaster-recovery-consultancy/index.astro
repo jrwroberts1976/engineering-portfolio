@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const stages = [
+  ['Discover','Understand business-critical services, dependencies, existing recovery capability and ownership.'],
+  ['Design','Agree recovery priorities, RTO/RPO, independent backup arrangements and recovery architecture.'],
+  ['Prepare','Document executable runbooks, access, recovery environments and approved automation.'],
+  ['Exercise','Conduct an agreed tabletop or controlled technical recovery test, capturing actual results.'],
+  ['Improve','Deliver findings, prioritised corrective actions and a repeatable assurance schedule.'],
+];
+const coverage = [
+  { title:'Business impact & recovery objectives', body:'Work with service owners to identify the impact of downtime, acceptable data loss, recovery sequence, dependencies and decision authority.' },
+  { title:'Backup & restore assurance', body:'Review backup coverage, retention, encryption, independent copies, protected credentials and restore evidence. A successful backup job is not proof of a usable restore.' },
+  { title:'Recovery architecture', body:'Evaluate alternate sites, cloud recovery, replication, cold/warm/hot standby, network access, DNS, identity and capacity. Distinguish BAU high availability from disaster recovery.' },
+  { title:'Infrastructure as Code', body:'Assess whether Git-managed configuration, Ansible and Terraform can rebuild infrastructure reproducibly. Keep recovery credentials and backup copies independently recoverable.' },
+  { title:'Recovery testing', body:'Design safe tabletop and isolated technical exercises, measure actual recovery time and data loss, confirm application functionality and capture evidence.' },
+  { title:'Governance & ownership', body:'Establish invocation criteria, recovery roles, escalation, communication, supplier dependencies, evidence retention, corrective actions and review cycles.' },
+];
+const packages = [
+  { name:'DR Readiness Assessment', audience:'Establish where you stand', fee:'£2,500', scope:'Up to 3 priority services; remote discovery and evidence review, up to 4 consultancy days.', items:['Business-impact and recovery-objective workshop','Existing backup, DR and dependency review','Risk and readiness assessment','Prioritised improvement roadmap'], output:'Executive findings and technical action plan', note:'No live recovery exercise or implementation included.' },
+  { name:'DR Design & Runbooks', audience:'Build an executable recovery plan', fee:'£6,500', scope:'Up to 5 priority services; up to 10 consultancy days.', items:['Readiness assessment and target recovery architecture','Dependency map and recovery sequencing','Agreed RTO/RPO and recovery decision matrix','Practical recovery runbooks and one tabletop exercise'], output:'Recovery design, runbooks and exercise report', note:'Infrastructure deployment and technical failover testing separately scoped.' },
+  { name:'DR Recovery Validation', audience:'Prove recovery capability', fee:'£12,000', scope:'Up to 5 priority services; up to 18 consultancy days, one agreed isolated technical exercise.', items:['DR design, runbooks and readiness review','Approved restore and recovery test planning','Measured RTO/RPO results and service-owner validation','Findings, remediation backlog and management report'], output:'Evidence pack and recovery validation report', note:'Production failover, major remediation and repeat tests separately quoted.' },
+];
+const scenarios = [
+  ['Server / virtual machine loss','Rebuild or restore an approved representative system; validate identity, connectivity and service health.'],
+  ['Database loss or corruption','Restore a known-good backup or point-in-time copy where supported; check integrity and application consistency.'],
+  ['Site or region outage','Exercise an alternate recovery environment and dependencies, using tabletop or isolated recovery according to risk.'],
+  ['Loss of management plane','Recover jump hosts, identity, DNS, Git/IaC, monitoring and authorised access without relying on the failed environment.'],
+  ['Destructive incident','Assess recovery from protected backups in a clean environment with appropriate security and incident-response specialists.'],
+];
+---
+<BaseLayout title="Disaster Recovery Consultancy" description="Independent disaster recovery consultancy: readiness assessments, recovery architecture, practical runbooks, measured restore exercises and ongoing operational assurance.">
+  <div class="dr">
+    <section class="dr-hero"><div class="container">
+      <a class="back" href="/projects/">← Engineering projects</a>
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Disaster recovery consultancy</p>
+          <h1>Don't just back up. <span>Prove you can recover.</span></h1>
+          <p class="lead">Independent technical consultancy to help organisations understand their recovery risks, design practical disaster recovery plans and demonstrate that critical services can be restored when it matters.</p>
+          <div class="button-row"><a class="button button-primary" href="/contact/">Discuss your recovery requirements</a><a class="button button-secondary" href="#packages">Explore consultancy packages</a></div>
+          <p class="small">Discovery-led engagement · On-premises, cloud and hybrid · Proposed commercial services</p>
+        </div>
+        <figure class="architecture">
+          <div class="figure-top"><span>RECOVERY BY DESIGN</span><small>Illustrative recovery model</small></div>
+          <div class="estate"><div><strong>Production services</strong><small>Business applications &amp; data</small></div><div><strong>Recovery evidence</strong><small>Dependencies &amp; objectives</small></div></div>
+          <div class="connector"><span>Protected copies · independent access</span></div>
+          <div class="estate"><div class="accent"><strong>Recovery environment</strong><small>Alternate failure domain</small></div><div><strong>Recovery runbooks</strong><small>Sequenced rebuild &amp; restore</small></div></div>
+          <div class="connector"><span>Exercise · measure · validate</span></div>
+          <div class="estate"><div><strong>Technical validation</strong><small>Data integrity &amp; service checks</small></div><div><strong>Business acceptance</strong><small>Measured recovery &amp; sign-off</small></div></div>
+          <div class="target"><div><strong>RTO</strong><small>Target time to restore service</small></div><div><strong>RPO</strong><small>Maximum acceptable data loss measured in time</small></div></div>
+          <figcaption>Actual recovery time and recoverable data age are measured during agreed exercises; targets are not guaranteed until capability is demonstrated and contracted.</figcaption>
+        </figure>
+      </div>
+      <div class="hero-facts"><div><strong>Assess</strong><span>Understand recovery risk</span></div><div><strong>Design</strong><span>Build practical recovery plans</span></div><div><strong>Test</strong><span>Measure actual recovery</span></div><div><strong>Improve</strong><span>Close resilience gaps</span></div></div>
+    </div></section>
+    <nav class="dr-nav" aria-label="Disaster recovery proposal navigation"><div class="container"><a href="#coverage">Consultancy scope</a><a href="#approach">Delivery approach</a><a href="#packages">Packages &amp; pricing</a><a href="#testing">Recovery testing</a><a href="#deliverables">Deliverables</a></div></nav>
+    <section class="section" id="coverage"><div class="container">
+      <div class="section-heading"><p class="eyebrow">What we assess</p><h2>Recovery is a business capability.</h2><p>We connect technical infrastructure to business impact, so recovery plans reflect the services your organisation actually depends on.</p></div>
+      <div class="cards">{coverage.map(x => <article class="panel"><h3>{x.title}</h3><p>{x.body}</p></article>)}</div>
+      <div class="feature"><div><h3>High availability is not disaster recovery.</h3><p>Clustering and replication may protect against component failure and planned maintenance. They do not necessarily protect against site loss, destructive changes or corrupted data. DR requires an independent recovery strategy.</p></div><div><h3>IT recovery supports business continuity.</h3><p>Our scope is technical service recovery. Business continuity, crisis communications, regulatory obligations and cyber incident response remain with the customer's designated owners and specialists.</p></div></div>
+    </div></section>
+    <section class="section section-soft" id="approach"><div class="container">
+      <div class="section-heading"><p class="eyebrow">Our delivery approach</p><h2>From assessment to recovery evidence.</h2><p>Work with your existing IT teams and suppliers. Start with a bounded scope, establish success criteria and proceed through controlled, authorised changes.</p></div>
+      <ol class="stages">{stages.map(([title,body],i) => <li><span>{String(i+1).padStart(2,'0')}</span><h3>{title}</h3><p>{body}</p></li>)}</ol>
+      <div class="feature"><div><h3>Technology-independent design</h3><p>Proxmox, VMware, Hyper-V, Linux/UNIX and Windows, databases, containers and cloud services including AWS and Azure. Work with existing backup products and vendor capabilities; specialist technologies are subject to discovery and appropriate expertise.</p></div><div><h3>Recovery without the original management plane</h3><p>Consider access, offline runbooks, DNS, identity, backup encryption keys and infrastructure definitions. Validate break-glass access and recovery dependencies before a disaster, not during one.</p></div></div>
+    </div></section>
+    <section class="section" id="packages"><div class="container">
+      <div class="section-heading"><p class="eyebrow">Indicative consultancy fees</p><h2>Choose the level of assurance you need.</h2><p>Fixed-scope starting packages for a bounded engagement. Final fees and acceptance criteria are agreed after discovery.</p></div>
+      <div class="cards packages">{packages.map((p,i) => <article class:list={['panel','package',{'featured':i===1}]}><p class="plan-who">{p.audience}</p><h3>{p.name}</h3><div class="plan-price"><small>From</small> {p.fee}</div><p>{p.scope}</p><ul>{p.items.map(item => <li>{item}</li>)}</ul><div class="plan-bottom"><strong>{p.output}</strong><small>{p.note}</small><a href="/contact/" class="button button-secondary">Discuss this package</a></div></article>)}</div>
+      <div class="assurance"><div><p class="eyebrow">Optional recurring consultancy</p><h3>Annual DR Assurance</h3><p>Four remote quarterly reviews, review of changes and recovery evidence, one annual tabletop exercise, updated action register and management summary. Up to 8 consultancy days per year. Technical restores or additional exercises are separately scoped.</p><a href="/contact/">Discuss annual assurance →</a></div><div><span class="small">From</span><div class="fee">£6,000/year</div></div></div>
+      <p class="small">Illustrative proposed pricing, not a binding quote. Consultancy days are planning allowances, not elapsed completion promises. All fees exclude VAT where applicable, travel, cloud resources, hardware, software, vendor fees, production implementation, emergency call-outs and out-of-scope work. These packages do not provide an on-call service or guarantee recovery outcomes. Implementation and remediation can be quoted separately.</p>
+    </div></section>
+    <section class="section section-soft" id="testing"><div class="container">
+      <div class="section-heading"><p class="eyebrow">Practical exercises</p><h2>Measure recovery, not just backup success.</h2><p>Test representative scenarios based on business criticality, available recovery infrastructure and agreed safety constraints. Begin with isolated restores and tabletop exercises before considering a production failover.</p></div>
+      <div class="table-wrap" role="region" aria-label="Recovery scenarios" tabindex="0"><table><thead><tr><th scope="col">Scenario</th><th scope="col">Proposed validation</th></tr></thead><tbody>{scenarios.map(([name,body]) => <tr><th scope="row">{name}</th><td>{body}</td></tr>)}</tbody></table></div>
+      <div class="feature"><div><h3>Example: target versus actual</h3><p>Illustrative only: a service has a four-hour RTO and a one-hour RPO. A controlled exercise restores the service in three hours and 20 minutes using a recovery point 45 minutes before the simulated outage. Both targets are met in that exercise. Future incidents may differ.</p></div><div><h3>Exercise safety and acceptance</h3><p>Agree approvals, scope, timekeeping, stop criteria, rollback, isolated networks and data handling. Avoid live destructive tests. Record restoration, technical health, business transaction validation and service-owner sign-off; report failures and untested assumptions openly.</p></div></div>
+    </div></section>
+    <section class="section" id="deliverables"><div class="container">
+      <div class="section-heading"><p class="eyebrow">Tangible outcomes</p><h2>Documents your team can actually use.</h2><p>Deliver practical, customer-owned artefacts at the level included in the selected engagement.</p></div>
+      <div class="deliverables">
+        {[
+          ['Executive readiness report','Business risks, recovery gaps, priorities and recommendations for investment.'],
+          ['Service recovery matrix','Critical services, owners, dependencies, target RTO/RPO, recovery method and validation criteria.'],
+          ['Recovery architecture & runbooks','Recovery sequence, commands or approved procedures, roles, decisions, escalation, dependencies and rollback/failback.'],
+          ['Exercise evidence pack','Approved scenario, timeline, measured outcomes, observed data loss, service checks and open limitations.'],
+          ['Remediation & improvement register','Prioritised actions with accountable owners, target dates and retest criteria.'],
+          ['Ongoing assurance plan','Review cadence, restore-test schedule, monitoring controls and change-driven revalidation.']
+        ].map(([title,body]) => <article class="panel"><h3>{title}</h3><p>{body}</p></article>)}
+      </div>
+      <details class="technical"><summary>Technical scope, responsibilities and monitoring integration</summary><div class="detail-body">
+        <h3>Backup and recovery architecture</h3><p>Review independent, protected backup copies and restore credentials, retention, replication, capacity, recovery network, DNS and identity. Consider immutable or offline backups where supported and appropriate. Define recovery of both data and configuration, including database-aware backups and point-in-time recovery. Select recovery approaches based on measured service requirements and cost.</p>
+        <h3>Recovery automation and documentation</h3><p>Where suitable, assess or design Git-managed infrastructure definitions and Ansible recovery playbooks. Test in isolation and keep human approval for disruptive actions. Keep runbooks accessible during a loss of primary IT services, without exposing passwords or sensitive information. Optional Jira and Confluence integrations help track actions and retain approved evidence.</p>
+        <h3>Monitoring and operational assurance</h3><p>Zabbix and Grafana can report configured backup age, failed jobs, replication lag, recovery environment health and service checks. Monitoring identifies deviations but does not replace restoration exercises. Optional AI can summarise approved evidence; engineers and business owners confirm decisions. Explore our <a href="/projects/monitoring-proposal/">local</a>, <a href="/projects/cloud-monitoring-proposal/">cloud-hosted</a> and <a href="/projects/saas-monitoring-proposal/">SaaS monitoring proposals</a> for separately scoped implementation.</p>
+        <h3>Customer responsibilities and scope boundaries</h3><p>The customer provides service owners, authorised access, existing documentation, backup and recovery infrastructure, supplier coordination, approvals and business validation. We provide the agreed assessment, design, exercise facilitation or technical execution and evidence. Where expertise, staffing or authorisations are unavailable, scope a specialist partner or report the gap. No certification, regulatory compliance, cyber forensics, emergency recovery retainer or guaranteed failover is implied.</p>
+      </div></details>
+    </div></section>
+    <section class="section final"><div class="container final-grid"><div><p class="eyebrow">Start with a conversation</p><h2>How confident are you that your business can recover?</h2><p>Tell us which services matter most, what recovery commitments you have made and when you last demonstrated a successful restore. We can agree a focused assessment or recovery validation engagement.</p></div><a class="button button-primary" href="/contact/">Arrange a DR discovery conversation</a></div></section>
+  </div>
+</BaseLayout>
+<style>
+  .dr :global([id]){scroll-margin-top:150px}
+  .dr-hero{padding:3rem 0 2.5rem;background:radial-gradient(ellipse at 85% 25%,rgba(36,146,232,.15),transparent 60%)}
+  .back{display:inline-block;color:var(--text-muted);text-decoration:none;font-size:.86rem;margin-bottom:2rem}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+  h1{font-size:clamp(3rem,6vw,5.4rem);letter-spacing:-.055em;line-height:1.02;margin:0}h1 span{color:var(--primary)}
+  .lead{color:var(--text-muted);font-size:1.1rem;max-width:650px;margin:1.3rem 0 1.5rem}
+  .small{font-size:.84rem;color:var(--text-muted);line-height:1.6;margin:1rem 0}
+  .architecture{margin:0;padding:1.35rem;border:1px solid var(--border-strong);border-radius:18px;background:linear-gradient(145deg,#13263e,#0a1829);box-shadow:var(--shadow)}
+  .figure-top{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}.figure-top span{font-size:.68rem;letter-spacing:.1em;font-weight:800;color:var(--primary)}.figure-top small{font-size:.7rem;color:var(--text-muted)}
+  .estate{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.estate>div{display:grid;text-align:center;padding:1rem .5rem;background:rgba(93,184,255,.045);border:1px solid var(--border-strong);border-radius:9px}.estate>div.accent{border-color:var(--primary)}.estate strong{font-size:.98rem}.estate small{font-size:.72rem;color:var(--text-muted)}
+  .connector{display:flex;align-items:center;justify-content:center;position:relative;min-height:2.8rem}.connector:before{content:'';height:100%;width:1px;position:absolute;background:var(--primary);opacity:.55}.connector span{font-size:.67rem;background:#102039;padding:0 .4rem;position:relative;color:var(--text-muted)}
+  figcaption{font-size:.72rem;color:var(--text-muted);margin-top:1rem}
+  .hero-facts{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--border);margin-top:2.6rem;padding:1rem 0}.hero-facts>div{display:grid;gap:.2rem;padding:0 1rem;border-right:1px solid var(--border)}.hero-facts>div:first-child{padding-left:0}.hero-facts>div:last-child{border:0}.hero-facts strong{font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.04em;line-height:1.2}.hero-facts span{font-size:.8rem;color:var(--text-muted)}
+  .dr-nav{border-block:1px solid var(--border);background:var(--background-soft)}.dr-nav .container{display:flex;gap:1.6rem;overflow-x:auto;padding-block:.9rem}.dr-nav a{white-space:nowrap;color:var(--text-muted);font-size:.86rem;font-weight:700;text-decoration:none}.dr-nav a:hover,.back:hover{color:var(--primary)}
+  .dr .section{padding:4rem 0}.cards,.deployment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.panel{background:var(--surface);border:1px solid var(--border);padding:1.5rem;border-radius:14px;min-width:0}.panel h3{font-size:1.4rem;line-height:1.25;margin:.15rem 0 .6rem}.panel p{font-size:.94rem;color:var(--text-muted);margin:.4rem 0}
+  .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}.table-wrap:focus-visible{outline:2px solid var(--primary)}table{width:100%;border-collapse:collapse;min-width:690px;text-align:left;font-size:.9rem}th,td{padding:.85rem .95rem;vertical-align:top;border-bottom:1px solid var(--border)}thead th{background:var(--surface);color:var(--primary);font-size:.81rem}tbody th{font-weight:750;min-width:125px}td{color:var(--text-muted)}tr:last-child>*{border-bottom:0}
+  .feature{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1.6rem;padding:1.4rem 0 0;border-top:1px solid var(--border)}.feature h3{margin:.2rem 0;font-size:1.25rem}.feature p:not(.eyebrow){color:var(--text-muted);font-size:.94rem;margin:.5rem 0}
+  .package{display:flex;flex-direction:column}.package.featured{border-color:var(--primary)}.package .plan-who{color:var(--primary);font-size:.76rem;font-weight:700}.package h3{font-size:1.9rem;letter-spacing:-.035em;margin:.6rem 0}.package ul{padding-left:1.15rem;margin:1rem 0 1.5rem;color:var(--text-muted);font-size:.9rem}.package li{margin:.55rem 0}.plan-bottom{display:grid;gap:.3rem;margin-top:auto;padding-top:1rem;border-top:1px solid var(--border)}.plan-bottom small{color:var(--text-muted);font-size:.79rem}.plan-bottom .button{margin-top:.65rem;font-size:.88rem}
+  .stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;list-style:none;padding:0;margin:0}.stages li{padding-top:.8rem;border-top:2px solid var(--border-strong)}.stages span{font-size:.75rem;font-weight:800;color:var(--primary)}.stages h3{font-size:1.15rem;margin:.2rem 0}.stages p{font-size:.87rem;color:var(--text-muted);margin:.35rem 0}
+  .deployment{text-decoration:none;display:grid;gap:.35rem}.deployment strong{color:var(--primary)}.deployment span{font-size:.88rem;color:var(--text-muted)}.deployment:hover{border-color:var(--primary)}
+  .technical{border:1px solid var(--border);border-radius:12px;margin-top:1.25rem;background:var(--background-soft)}.technical summary{padding:1.15rem;cursor:pointer;font-weight:700}.detail-body{padding:.2rem 1.25rem 1.3rem}.detail-body h3{font-size:1.18rem;margin:1.15rem 0 .4rem}.detail-body p{color:var(--text-muted);font-size:.94rem;margin:.4rem 0}.detail-body a{color:var(--primary);overflow-wrap:anywhere}
+  .final{border-top:1px solid var(--border-strong);background:linear-gradient(135deg,rgba(36,146,232,.12),transparent 70%)}.final-grid{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}.final h2{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.04em;line-height:1.1;margin:.2rem 0}.final p:not(.eyebrow){color:var(--text-muted);max-width:760px}
+  @media(max-width:900px){.hero-grid,.final-grid{grid-template-columns:1fr}.architecture{max-width:650px}.dr .section{padding:3rem 0}}
+  @media(max-width:680px){.cards,.feature,.deployment-grid{grid-template-columns:1fr}.hero-facts{grid-template-columns:1fr 1fr;gap:1rem}.hero-facts>div:nth-child(odd){padding-left:0}.hero-facts>div:nth-child(even){border:0}.stages{grid-template-columns:1fr;gap:.5rem}.stages li{border-top:0;border-left:2px solid var(--border-strong);padding:.2rem 0 .5rem 1rem}.dr-hero{padding:2rem 0}.dr .section{padding:2.5rem 0}}
+  .target{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1rem}.target>div{padding:.8rem;border:1px solid var(--border);border-radius:9px}.target strong{display:block;color:var(--primary);font-size:1.25rem}.target small{color:var(--text-muted);font-size:.8rem}.plan-price{font-size:2rem;font-weight:800;letter-spacing:-.04em;line-height:1.2;margin:.6rem 0}.plan-price small{font-size:.8rem;font-weight:500;color:var(--text-muted);letter-spacing:0}.deliverables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.deliverables .panel{padding:1.2rem 1.4rem}.deliverables h3{font-size:1.15rem}.assurance{margin-top:1.5rem;display:grid;grid-template-columns:1fr auto;align-items:center;gap:1.5rem;padding:1.5rem;border:1px solid var(--border-strong);border-radius:14px;background:var(--surface)}.assurance h3{margin:0}.assurance p{color:var(--text-muted);margin:.5rem 0}.assurance .fee{font-size:1.75rem;font-weight:800;white-space:nowrap}.technical summary{color:var(--text)}@media(max-width:680px){.deliverables,.assurance{grid-template-columns:1fr}.target{grid-template-columns:1fr 1fr}}
+</style>
