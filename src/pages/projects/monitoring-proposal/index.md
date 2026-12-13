@@ -35,6 +35,7 @@ The value is in the integration, engineering, operational design and ongoing ser
 - [Architecture and AI incident example](#architecture-and-ai-integration)
 - [From initial alert to incident wash-up](#from-initial-alert-to-incident-wash-up)
 - [Jira and Confluence integration](#jira-and-confluence-integration)
+- [Optional Git integration](#optional-git-integration)
 - [Commercial proposal and hosting costs](#commercial-proposal)
 - [Governance, risk and delivery](#governance-risk-and-delivery)
 
@@ -204,6 +205,70 @@ Subject to approval, AI can retrieve relevant Confluence runbooks and previous i
 The proposed integration is designed to complement existing Jira and Confluence environments, not replace them. We can help configure event-to-ticket mappings, escalation rules, issue templates, knowledge-base structure, review templates and reporting. Service accounts should have least-privilege access, sensitive telemetry should be minimised or redacted, and integrations should use approved APIs, encrypted transport, retry controls and auditable activity. Jira and Confluence licensing, additional connector development and customer-specific workflow customisation are subject to discovery and separate agreement where outside the contracted scope. If the customer uses cloud-hosted Atlassian services, the locally hosted monitoring platform would transmit only approved data; local hosting alone does not guarantee that all incident information remains on-premises.
 
 **Business value:** a traceable journey from monitoring event to restored service, documented knowledge and completed preventive actions, with reduced manual copying between monitoring, service desk and knowledge management tools.
+
+### Optional Git integration
+
+Where the customer already uses Git, or wishes to introduce it, we can optionally integrate the incident lifecycle with version-controlled infrastructure, configuration and application changes. Git provides an engineering audit trail alongside Jira's incident and change records and Confluence's operational knowledge base. The solution is repository-provider independent and can work with approved environments such as GitHub, GitLab, Bitbucket or an internally hosted Git service.
+
+Git is not a prerequisite for Zabbix, Grafana or Proxmox monitoring. Customers can adopt this capability incrementally without replacing their existing operational processes.
+
+| Lifecycle stage | Optional Git capability | Operational benefit |
+| --- | --- | --- |
+| Before an incident | Store monitoring templates, alert definitions, Grafana dashboard JSON, infrastructure configuration and automation code in Git where appropriate. | A reviewed, recoverable configuration baseline. |
+| Initial detection | Attach the deployed version, commit SHA or release identifier to the Jira incident where deployment metadata is available. | Immediate context about the affected software or configuration. |
+| Investigation | Correlate incident timestamps with deployment events, pull requests and configuration changes. Compare the current deployed version with a known-good baseline. | Helps engineers test whether a recent change contributed to the incident, without assuming correlation proves causation. |
+| Recovery | Identify a previous known-good configuration or release and prepare a controlled rollback or corrective change through the customer's approved deployment pipeline. | Repeatable recovery with change control and validation. |
+| Incident wash-up | Link relevant commits, pull requests, deployment records and configuration diffs to Jira and the Confluence post-incident review. | Traceability from technical evidence to the incident outcome. |
+| Preventative engineering | Link Jira improvement tickets to branches and reviewed pull requests for monitoring, application or infrastructure changes. | Clear ownership, peer review and evidence that improvements were implemented. |
+| Continuous improvement | Validate changes through automated tests, track deployment status and use monitoring evidence to confirm effectiveness. | Measurable improvement and reduced risk of configuration drift. |
+
+#### Example: runaway AI query
+
+Continuing the illustrative Jira incident INC-1042:
+
+1. The engineer checks Git and deployment records to determine whether a recent application release changed query timeout or resource management behaviour.
+2. The proposed AI integration can summarise relevant commit differences and deployment history, alongside Zabbix and Grafana evidence, using approved read-only access. Engineers validate any suggested causal relationship.
+3. If a recent change is confirmed as a contributing factor, an authorised engineer prepares a corrective change or rollback, using the appropriate emergency change procedure where necessary.
+4. A linked Jira improvement action is used to introduce query execution timeouts and regression tests. A Git branch and pull request contain the implementation, review and test evidence.
+5. Once the change is approved and deployed through the customer's CI/CD process, Zabbix and Grafana help verify that the expected improvement has occurred.
+6. The Confluence wash-up records the verified findings, links the relevant Jira actions and Git changes, and updates the operational runbook.
+
+#### Connecting monitoring to engineering delivery
+
+```text
+Zabbix alert / Grafana evidence
+              |
+              v
+        Jira incident <---- Git deployment / commit history
+              |
+     Investigation and recovery
+              |
+              v
+   Confluence post-incident review
+              |
+              v
+     Jira improvement action
+              |
+              v
+   Git branch / reviewed pull request
+              |
+      Automated tests / approval
+              |
+       Controlled deployment
+              |
+              v
+   Zabbix / Grafana validation
+              |
+       Close improvement action
+```
+
+#### Governance and safe automation
+
+Git repositories should use least-privilege access, protected branches, peer review and appropriate CI/CD controls. Proposed AI may assist with read-only change analysis, drafting patches or suggesting tests, but production changes require the customer's authorised review and deployment process. Keep credentials, raw sensitive incident logs and customer data out of repositories; use approved secrets management and evidence storage. Git is not a backup for live virtual machine disks, databases or runtime state, and a configuration rollback does not by itself reverse data changes.
+
+Where Git or a deployment pipeline is not available, the same incident lifecycle can continue using Jira, Confluence and the customer's existing change management and recovery procedures. Any additional Git integration, pipeline development, migration or repository hosting costs are subject to discovery and agreement.
+
+**Business value:** close the gap between incident management and engineering delivery, so that lessons learned become reviewed, tested and traceable changes rather than undocumented manual fixes.
 
 ### Operational boundaries and service value
 
