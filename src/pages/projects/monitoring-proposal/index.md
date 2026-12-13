@@ -20,7 +20,7 @@ The business objective is to reduce operational overhead, improve infrastructure
 
 ## What the platform delivers
 
-- Centralised monitoring of Proxmox hypervisors, clusters, virtual machines and LXC containers.
+- Centralised monitoring of Proxmox hypervisors, clusters, virtual machines and LXC containers, with optional Zabbix agents for deeper operating-system and application visibility.
 - Operational dashboards for engineering teams, service owners and management.
 - Automatic discovery and configurable thresholds, dependencies and alert escalation.
 - Historical performance reporting, capacity planning and service availability reporting.
@@ -33,6 +33,7 @@ The value is in the integration, engineering, operational design and ongoing ser
 ## Explore the proposal
 
 - [Architecture and AI incident example](#architecture-and-ai-integration)
+- [Zabbix agents and guest monitoring](#zabbix-agents-visibility-inside-the-operating-system)
 - [From initial alert to incident wash-up](#from-initial-alert-to-incident-wash-up)
 - [Jira and Confluence integration](#jira-and-confluence-integration)
 - [Optional Git integration](#optional-git-integration)
@@ -68,6 +69,41 @@ Proxmox clusters / hypervisors / guests
 Use dedicated least-privilege API tokens, encrypted transport and Zabbix's Proxmox HTTP integration to discover and monitor clusters, hypervisors, QEMU virtual machines and LXC guests. Configure monitoring scope and discovery intervals to suit the estate. Collect CPU, memory, storage, availability and cluster information; validate network, backup and additional storage checks against the customer's configuration. Deploy guest agents where OS, process or application telemetry is needed. Integrate Grafana through a compatible Zabbix data source.
 
 Keep monitoring credentials read-only. A separate restricted automation identity would be required for approved write actions.
+
+### Zabbix agents: visibility inside the operating system
+
+The Proxmox REST API provides visibility of the virtualisation platform and its allocated workloads, but it does not independently explain what is happening inside a guest operating system. Installing Zabbix Agent or Zabbix Agent 2 on supported Linux and Windows guests, and optionally on approved Proxmox hypervisors and physical servers, extends monitoring into the operating system and selected applications.
+
+| Monitoring area | Proxmox API | Zabbix agent |
+| --- | --- | --- |
+| Virtualisation and inventory | Cluster, hypervisor, VM and LXC discovery and status | Guest OS identity and configured host inventory |
+| CPU and memory | Host and guest resource utilisation from the hypervisor | OS-level utilisation, load, available memory and swap; selected process metrics |
+| Storage | Proxmox storage and allocation information | Guest filesystem space, inode usage and supported disk I/O metrics |
+| Networking | Infrastructure and guest interface metrics where exposed | OS network interface counters, errors and connectivity checks where configured |
+| Applications and services | Guest running state, not application health | Service availability, selected process monitoring, application metrics and supported plugins |
+| Incident investigation | Which hypervisor or guest is affected | Evidence of what is consuming resources inside the operating system |
+
+The combination distinguishes between a virtual machine that is powered on and a business application that is actually functioning correctly. Application health checks and transaction monitoring can provide additional assurance where required.
+
+#### Deployment and operation
+
+- Use supported agent versions and operating system templates, with customer-approved packages and configuration.
+- Deploy through existing server provisioning or configuration management processes; optional Git-based Infrastructure as Code can maintain agent configuration, monitoring templates and rollout history.
+- Use active checks where appropriate: the agent initiates communication to the Zabbix server or a local Zabbix proxy, normally on TCP 10051. Passive checks, where required, allow the server or proxy to request metrics from the agent, normally on TCP 10050. Firewall rules should permit only the agreed communication paths.
+- Use certificate- or pre-shared-key-based TLS as appropriate, dedicated monitoring identities, restricted agent permissions and controlled custom checks. Arbitrary remote command execution is not required for routine monitoring.
+- Use Zabbix host registration and template assignment policies to enrol approved new guests consistently. Proxmox API discovery and agent registration must be mapped to a stable guest identity so that duplicate monitoring records are avoided or deliberately linked.
+- For large or distributed environments, optional Zabbix proxies can collect and buffer monitoring data close to workloads and forward it to the central platform, subject to configured retention and connectivity.
+- Monitor agent availability, data freshness and collection failures, and distinguish missing telemetry from a confirmed healthy service. Agree polling intervals, retention and rollout size through capacity testing.
+
+Where agent installation is not permitted, the platform can retain API-based infrastructure monitoring and agreed agentless checks, with reduced operating-system and process-level visibility.
+
+#### Example: identifying a runaway AI workload
+
+The Proxmox API identifies the affected VM and physical host contention. The Zabbix agent inside the VM can provide configured process CPU utilisation, memory consumption, service status and selected log evidence. Where application instrumentation is available, request identifiers, query duration, queue depth and timeout metrics can help establish whether an AI request is responsible. A generic agent does not automatically identify individual AI queries without suitable application telemetry.
+
+Zabbix correlates the available evidence; Grafana presents guest and host metrics together. The proposed AI integration can summarise those observations, compare them with approved Confluence runbooks and historical incidents, and draft a Jira incident update with recommended diagnostic steps. An engineer validates the findings and authorises any corrective action. The agent and application health checks then help demonstrate recovery, with relevant evidence linked to the incident and its wash-up.
+
+**Business value:** the agent layer provides the operating-system and application evidence needed to turn an infrastructure alert into a more actionable incident, with better diagnostic context and measurable recovery.
 
 ### Example: runaway AI query
 
@@ -377,7 +413,7 @@ Open source removes mandatory software licence fees for the selected community e
 | --- | --- |
 | 1. Discovery | Inventory, monitoring objectives, data classification, scope and SLA agreement |
 | 2. Architecture | Capacity model, failure domains, backup and recovery design |
-| 3. Deployment | Zabbix, Grafana, Proxmox API and guest integration; version-controlled configuration |
+| 3. Deployment | Zabbix, Grafana, Proxmox API integration and approved agent rollout; version-controlled configuration where adopted |
 | 4. Observability | Dashboards, alert thresholds, escalation, discovery and notification tests |
 | 5. AI pilot | Read-only incident investigation, runaway workload test and cost controls; approval-gated actions only after validation |
 | 6. Acceptance | Load test, failure/recovery test, access review, handover and agreed operational baseline |
