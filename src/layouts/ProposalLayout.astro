@@ -1,6 +1,8 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 const { frontmatter } = Astro.props;
+const isCloud = frontmatter.hosting === 'cloud';
+const alternateProposal = isCloud ? '/projects/monitoring-proposal/' : '/projects/cloud-monitoring-proposal/';
 
 const benefits = [
   { number: '01', title: 'See the whole estate', body: 'Monitor Proxmox, physical servers, backend services and critical business processes in one operational view. Standard templates and bespoke client checks extend visibility beyond infrastructure.', link: '#enterprise-backend-service-monitoring', label: 'Explore monitoring coverage' },
@@ -15,6 +17,7 @@ const lifecycle = [
   { title: 'Improve', body: 'Wash-up, corrective actions and updated runbooks.' },
 ];
 const detailLinks = [
+  ...(isCloud ? [{ title: 'Cloud deployment options', body: 'AWS, Azure and Google Cloud, private connectivity and managed services.', href: '#cloud-hosting-options-and-hybrid-connectivity' }, { title: 'Cloud operating costs', body: 'Consumption, cost drivers and comparison with local hosting.', href: '#cloud-hosting-and-total-cost-of-ownership' }] : []),
   { title: 'Backend services & bespoke checks', body: 'Databases, applications, APIs, batch jobs and client-specific business checks.', href: '#bespoke-client-checks-and-business-process-monitoring' },
   { title: 'Native log monitoring', body: 'Targeted application and OS logs without another platform.', href: '#native-zabbix-log-monitoring' },
   { title: 'Architecture & agents', body: 'Proxmox API, agents, native log monitoring and AI investigation.', href: '#architecture-and-ai-integration' },
@@ -34,23 +37,25 @@ const detailLinks = [
         <a class="back-link" href="/projects/">← Engineering projects</a>
         <div class="hero-grid">
           <div>
-            <p class="eyebrow">Enterprise monitoring &amp; operational assurance</p>
+            <p class="eyebrow">Enterprise monitoring &amp; operational assurance · {isCloud ? "Cloud-hosted" : "Locally hosted"}</p>
             <h1>Know sooner.<br/><span>Recover faster.</span><br/>Operate with confidence.</h1>
-            <p class="hero-copy">A locally hosted monitoring and incident management solution for enterprise infrastructure, applications and business services, including Proxmox environments. Combine reliable infrastructure visibility, engineering support and optional AI-assisted investigation, from the first alert to the final incident review.</p>
+            <p class="hero-copy">A {isCloud ? "cloud-hosted" : "locally hosted"} monitoring and incident management solution for enterprise infrastructure, applications and business services, including Proxmox environments. Combine reliable infrastructure visibility, engineering support and optional AI-assisted investigation, from the first alert to the final incident review.</p>
             <div class="button-row">
               <a class="button button-primary" href="/contact/">Discuss your requirements</a>
               <a class="button button-secondary" href="#investment">Explore the proposal</a>
             </div>
             <p class="small-note">Illustrative enterprise offering · James Roberts · Discovery-led design</p>
+            <a class="inline-link" href={alternateProposal}>Compare the {isCloud ? "locally hosted" : "cloud-hosted"} option →</a>
           </div>
           <figure class="system-figure" aria-labelledby="architecture-caption">
-            <div class="figure-head"><span class="figure-label">THE SOLUTION AT A GLANCE</span><span class="status-dot">Locally hosted</span></div>
+            <div class="figure-head"><span class="figure-label">THE SOLUTION AT A GLANCE</span><span class="status-dot">{isCloud ? "Cloud-hosted" : "Locally hosted"}</span></div>
             <div class="diagram-box"><strong>Customer IT estate</strong><small>Proxmox · servers · applications · business processes</small></div>
-            <div class="diagram-line"><span>API · agents · bespoke checks</span></div>
+            <div class="diagram-line"><span>{isCloud ? "Agents · site proxies · private connectivity" : "API · agents · bespoke checks"}</span></div>
             <div class="diagram-row">
               <div class="diagram-box core"><strong>Zabbix</strong><small>Metrics · logs · alerts</small></div>
               <div class="diagram-box"><strong>Grafana</strong><small>Visualise · analyse</small></div>
             </div>
+            {isCloud && <div class="diagram-box cloud-db"><strong>Managed PostgreSQL</strong><small>Private cloud network · optional multi-zone HA</small></div>}
             <div class="diagram-line"><span>Operational evidence</span></div>
             <div class="diagram-box"><strong>Engineering operations</strong><small>Incident response · maintenance · recovery</small></div>
             <div class="diagram-addons"><span>Optional AI</span><span>Jira</span><span>Confluence</span><span>Git</span></div>
@@ -61,7 +66,7 @@ const detailLinks = [
           <div><strong>24/7</strong><span>Automated monitoring</span></div>
           <div><strong>50</strong><span>Illustrative hypervisor scope</span></div>
           <div><strong>500</strong><span>Illustrative guest scope</span></div>
-          <div><strong>Local</strong><span>Core platform hosting</span></div>
+          <div><strong>{isCloud ? "Cloud" : "Local"}</strong><span>Core platform hosting</span></div>
         </div>
       </div>
     </section>
@@ -84,6 +89,7 @@ const detailLinks = [
         </div>
         <div class="technology-strip"><span>Built on established technologies</span><div><strong>Proxmox VE</strong><strong>Zabbix</strong><strong>Grafana</strong><strong>PostgreSQL</strong></div></div>
         <p class="small-note">The core community software has no mandatory per-host monitoring licence fee. Optional vendor support, infrastructure and integrations are separate.</p>
+        {isCloud && <div class="boundary-note"><strong>Choose your cloud. Keep your existing estate.</strong><p>AWS reference design, with Azure and Google Cloud equivalents. Monitor existing on-premises and cloud workloads using secure connectivity, agents and site proxies. Managed PostgreSQL is available as a deployment option.</p><a class="inline-link" href="#cloud-hosting-options-and-hybrid-connectivity">Explore cloud architecture →</a></div>}
       </div>
     </section>
 
@@ -106,7 +112,7 @@ const detailLinks = [
           <article class="benefit-card"><h3>Resilience &amp; recovery</h3><p>Scoped resilience exercises, backup restoration and disaster recovery testing against agreed recovery objectives.</p><a href="#disaster-recovery-testing">Recovery testing →</a></article>
           <article class="benefit-card"><h3>Optional BAU clustering</h3><p>Redundant platform components and rolling OS maintenance designed to minimise interruption to 24/7 monitoring.</p><a href="#optional-high-availability-clustering-for-247-bau-coverage">Clustering design →</a></article>
         </div>
-        <div class="boundary-note"><strong>High availability is not disaster recovery.</strong><p>Zero planned downtime is a design objective for supported rolling OS maintenance, not a guarantee for every failure or application upgrade. Local clustering covers agreed BAU scenarios; site-level recovery needs an independent DR design. Automated monitoring is 24/7; human support hours depend on the service agreement.</p></div>
+        <div class="boundary-note"><strong>High availability is not disaster recovery.</strong><p>Zero planned downtime is a design objective for supported rolling OS maintenance, not a guarantee for every failure or application upgrade. {isCloud ? "Multi-zone clustering covers agreed BAU scenarios; regional recovery needs an independent DR design." : "Local clustering covers agreed BAU scenarios; site-level recovery needs an independent DR design."} Automated monitoring is 24/7; human support hours depend on the service agreement.</p></div>
       </div>
     </section>
 
@@ -116,10 +122,11 @@ const detailLinks = [
         <div class="price-grid">
           <article class="price-card"><p>One-off implementation</p><strong>£30,000</strong><span>Design, build, integration, acceptance and handover.</span></article>
           <article class="price-card primary-price"><p>Annual standard maintenance</p><strong>£36,000</strong><span>Platform maintenance, patching, incident assistance and agreed resilience and DR testing.</span></article>
-          <article class="price-card"><p>First-year total</p><strong>£66,000</strong><span>Implementation plus first year of standard maintenance.</span></article>
+          <article class="price-card"><p>First-year total</p><strong>£66,000</strong><span>Implementation plus first year of standard maintenance{isCloud ? ", excluding cloud consumption." : "."}</span></article>
         </div>
         <div class="commercial-summary"><div><strong>Standard</strong><p>24/7 automated monitoring; business-hours technical support, with a proposed critical response target of four business hours.</p></div><div><strong>Premium · from £75,000/year</strong><p>Proposed 24/7 human engineering support, subject to staffing, scope and agreement.</p></div></div>
         <p class="small-note">Illustrative, non-binding fees exclude VAT, hardware, hosting, AI usage and vendor subscriptions. HA clustering and additional integrations or estate-wide services are separately scoped. Response targets are not resolution guarantees.</p>
+        {isCloud && <div class="boundary-note"><strong>Cloud hosting billed separately</strong><p>Compute, managed database, network, backup and optional AI consumption are customer-specific. Engineering fees remain indicative; use a provider calculator after sizing.</p><a class="inline-link" href="#cloud-hosting-and-total-cost-of-ownership">Explore cloud cost drivers and budget scenarios →</a></div>}
         <a class="inline-link" href="#commercial-proposal">View itemised costs and support options →</a>
       </div>
     </section>
@@ -187,6 +194,7 @@ const detailLinks = [
   .status-dot:before{content:'';width:7px;height:7px;background:#72c7fc;border-radius:50%}
   .diagram-box{display:grid;gap:.15rem;text-align:center;padding:.85rem .55rem;border:1px solid rgba(93,184,255,.22);border-radius:10px;background:rgba(93,184,255,.055)}
   .diagram-box strong{font-size:1rem}.diagram-box small{color:var(--quiet);font-size:.72rem}
+  .cloud-db{margin-top:.65rem}
   .diagram-box.core{border-color:#5db8ff;background:rgba(93,184,255,.11)}
   .diagram-row{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
   .diagram-line{min-height:2.5rem;display:flex;justify-content:center;align-items:center;position:relative}
