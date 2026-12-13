@@ -34,6 +34,7 @@ The value is in the integration, engineering, operational design and ongoing ser
 
 - [Architecture and AI incident example](#architecture-and-ai-integration)
 - [Zabbix agents and guest monitoring](#zabbix-agents-visibility-inside-the-operating-system)
+- [Technical specification and database architecture](#technical-specification-and-database-architecture)
 - [From initial alert to incident wash-up](#from-initial-alert-to-incident-wash-up)
 - [Jira and Confluence integration](#jira-and-confluence-integration)
 - [Optional Git integration](#optional-git-integration)
@@ -134,6 +135,82 @@ Event-driven analysis rather than continuous AI processing limits usage and cost
 - [Proxmox VE documentation](https://pve.proxmox.com/pve-docs/)
 - [Zabbix Proxmox integration](https://www.zabbix.com/integrations/proxmox)
 - [Grafana Zabbix data source](https://grafana.com/grafana/plugins/alexanderzobnin-zabbix-app/)
+
+## Technical specification and database architecture
+
+The solution is modular and locally hosted. The following specifications are initial engineering estimates for an enterprise estate of up to 50 Proxmox hypervisors and 500 guests, not minimum vendor requirements or guaranteed production capacity. The final design must be benchmarked against active monitored items, collection frequency, log volumes, dashboard concurrency, retention, recovery objectives and growth.
+
+### Component overview and recommended starting specifications
+
+| Component | Role in the solution | vCPU | RAM | Local storage |
+| --- | --- | ---: | ---: | --- |
+| Proxmox VE | Existing virtualisation estate and API source; hosts monitoring VMs if appropriate | Existing | Existing | Existing |
+| Zabbix server | Collects and processes metrics, discovery, triggers, events and notifications | 8 | 16 GiB | 60–100 GB SSD |
+| Zabbix web frontend | Provides configuration, event management and Zabbix API access; Linux with supported web server and PHP | 2 | 4 GiB | 30 GB SSD |
+| PostgreSQL database server | Dedicated monitoring database and optional separate Grafana and integration databases | 8–16 | 32–64 GiB | 500 GB–1 TB usable fast SSD/NVMe |
+| Grafana | Operational dashboards, historical analysis and reporting; compatible Zabbix data source | 4 | 8 GiB | 30–50 GB SSD |
+| Zabbix Agent / Agent 2 | Guest OS and selected application telemetry; deployed on supported Linux and Windows systems | Shared guest CPU | Budget 50–150 MiB per agent initially | Allow 100–250 MB plus configured logs |
+| Optional Zabbix proxy | Collects and buffers metrics near remote sites or network segments | 2–4 per proxy | 4–8 GiB | 50–100 GB per proxy initially |
+| Optional integration service | Event deduplication, AI requests, Jira/Confluence API calls, retry queues and workflow auditing | 2–4 | 4–8 GiB | 30–50 GB SSD |
+| Optional AI model | External approved API or separately hosted local LLM for incident analysis | Model-dependent | Model-dependent | Model-dependent; GPU/VRAM assessed separately |
+| Jira and Confluence (optional) | Existing incident, problem, action and knowledge management systems | Existing service | Existing service | Existing service |
+| Git and CI/CD (optional) | Existing code/configuration repositories and approved engineering deployment workflows | Existing service | Existing service | Existing service |
+
+Agent allowances are budgeting assumptions, not reservations or guaranteed overhead; custom checks and plugins can increase resource use. Agent installations inside existing guests do not require dedicated VMs. Existing Jira, Confluence and Git infrastructure is assumed to be customer-provided; a new deployment of those platforms is separately sized and licensed.
+
+The illustrative central deployment (Zabbix server, frontend, PostgreSQL, Grafana and integration service) totals **24–34 vCPU, 64–100 GiB RAM and approximately 650 GB–1.23 TB of usable primary SSD/NVMe capacity**. Excluding the optional integration service, the baseline is 22–30 vCPU and 60–92 GiB RAM. These are allocated virtual resources, not necessarily dedicated physical cores. Capacity for replicas, backups, local AI inference, proxies and operating-system overhead beyond the stated allocations is additional. Avoid competing with critical monitored workloads; reserve sufficient compute, memory and storage performance.
+
+### Recommended database design
+
+PostgreSQL is the recommended relational database platform. Deploy a dedicated database VM or use the customer's existing supported PostgreSQL service with appropriate performance isolation, backup and high availability.
+
+| Database | Technology | Purpose | Requirement |
+| --- | --- | --- | --- |
+| zabbix | PostgreSQL | Monitoring configuration, host inventory, item history, numeric trends, events and triggers | Required for proposed Zabbix backend |
+| grafana | PostgreSQL | Dashboards, users, preferences, data-source configuration and Grafana operational metadata | Recommended for enterprise production; shared external database required for Grafana HA in this design |
+| monitoring_integration | PostgreSQL | Event-to-ticket mapping, deduplication keys, workflow state, retries, approval references and integration audit records | Optional; only if a custom stateful integration service is deployed |
+| proxy_<site> | SQLite or supported PostgreSQL backend, selected for load | Local proxy configuration and buffered monitoring values awaiting forwarding | Optional; separate database for each proxy |
+| Jira / Confluence databases | Existing vendor-supported data stores | Service management and knowledge records | No additional databases required within the monitoring platform when integrating through existing services |
+| Git data store | Existing Git hosting service | Versioned configuration and code | No dedicated monitoring database required |
+| AI knowledge index | None initially | Retrieve approved evidence via existing APIs; optional vector index only if justified by future retrieval requirements | Not required for initial deployment |
+
+Create separate logical databases and application identities, with access limited to their own data. Grafana normally retrieves monitoring metrics through the Zabbix data source/API; its own database does not duplicate the Zabbix metric history. If direct database queries are configured for performance, use a separate restricted read-only identity and validate load.
+
+The Zabbix database is the primary write-intensive component. Consider a compatible TimescaleDB extension for time-series partitioning, retention and compression where benchmarks justify it. Select PostgreSQL, TimescaleDB and Zabbix versions from the supported compatibility matrix and test upgrades. Neither a separate time-series database service nor a vector database is mandatory.
+
+### Database sizing example
+
+Assume 550 monitored entities, averaging 100 active items each, sampled once per minute. This represents 55,000 items and approximately 917 new values per second.
+
+| Planning variable | Illustrative assumption |
+| --- | ---: |
+| Active monitoring items | 55,000 |
+| Mean collection interval | 60 seconds |
+| New values per second | 917 |
+| Detailed history retention | 30 days |
+| Numeric trend retention | 365 days |
+| Approximate detailed numeric history at 90 bytes/value | 214 GB |
+| Approximate hourly numeric trends at 90 bytes/row | 43 GB |
+| Indicative database volume provision | 500 GB–1 TB usable |
+
+This is a simplified uncompressed numeric-data example: 55,000 ÷ 60 × 86,400 × 30 × 90 bytes for history, and 55,000 × 24 × 365 × 90 bytes for trends. Real row sizes vary by database engine, indexes and value types; text and logs may be substantially larger. Events, configuration, write-ahead logs, maintenance overhead and free-space reserves also consume capacity. Compression may reduce storage but must not be assumed without measurement. Backups and replicas need separate capacity. Use selective log collection rather than indiscriminately storing all application logs in Zabbix.
+
+### Deployment, resilience and supporting services
+
+- Use supported Linux server operating systems, DNS, time synchronisation, TLS certificates and a customer-approved reverse proxy or load balancer. Synchronised timestamps are essential for incident correlation.
+- Separate the monitoring management plane from monitored cluster failure domains where possible. For HA, design Zabbix server failover, redundant frontends and Grafana instances, load balancing and PostgreSQL replication/failover; the table above is for one central deployment, not an HA pair.
+- Use PostgreSQL-aware backups (for example pgBackRest with full/incremental backups and WAL archiving), an independent backup target, defined retention and tested point-in-time recovery. Back up service configurations and Grafana/Zabbix metadata as well.
+- Monitor database capacity, storage latency, connections, replication lag, Zabbix queues and collection throughput, proxy buffers and integration health. Validate recovery objectives and alert delivery during planned failure tests.
+- Start with the core Zabbix/Grafana/PostgreSQL platform. Introduce agents and proxies according to workload coverage, followed by optional AI, Jira, Confluence and Git integrations. A local AI model must be sized independently based on model, context length, concurrency and CPU/GPU/VRAM needs; it must not be allowed to starve the monitoring platform.
+
+### Technical reference material
+
+- [Zabbix installation requirements and database sizing](https://www.zabbix.com/documentation/current/en/manual/installation/requirements)
+- [Zabbix history and trends](https://www.zabbix.com/documentation/current/en/manual/config/items/history_and_trends)
+- [Zabbix proxy architecture](https://www.zabbix.com/documentation/current/en/manual/concepts/proxy)
+- [Zabbix TimescaleDB setup](https://www.zabbix.com/documentation/current/en/manual/appendix/install/timescaledb)
+- [Grafana installation requirements](https://grafana.com/docs/grafana/latest/setup-grafana/installation/)
+- [Grafana high availability](https://grafana.com/docs/grafana/latest/setup-grafana/set-up-for-high-availability/)
 
 ## From initial alert to incident wash-up
 
@@ -374,7 +451,7 @@ Response targets are not resolution guarantees. Premium coverage requires a suit
 
 No dedicated cloud hosting is required. Zabbix, Grafana OSS and PostgreSQL have no mandatory per-device monitoring software fee. Proxmox VE is assumed to be already deployed; optional vendor support and subscription costs are separate.
 
-Illustrative enterprise budget assumptions, not capacity-tested sizing:
+Illustrative incremental budget assumptions, not capacity-tested sizing. These power figures apply only to a scenario with sufficient spare existing infrastructure; the technical specification identifies a larger enterprise resource allocation, and dedicated servers, HA replicas or local AI may materially increase power and hardware costs:
 
 | Incremental cost | Annual planning allowance |
 | --- | ---: |
