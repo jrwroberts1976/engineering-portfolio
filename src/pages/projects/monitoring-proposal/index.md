@@ -38,6 +38,7 @@ The value is in the integration, engineering, operational design and ongoing ser
 - [From initial alert to incident wash-up](#from-initial-alert-to-incident-wash-up)
 - [Jira and Confluence integration](#jira-and-confluence-integration)
 - [Optional Git integration](#optional-git-integration)
+- [Operational support, resilience, patching and disaster recovery](#operational-support-resilience-patching-and-disaster-recovery)
 - [Commercial proposal and hosting costs](#commercial-proposal)
 - [Governance, risk and delivery](#governance-risk-and-delivery)
 
@@ -389,6 +390,79 @@ The monitoring platform can detect and notify 24/7. Human incident assistance is
 
 The value is not simply knowing when something has gone wrong. It is helping teams establish what happened, restore service safely, demonstrate recovery and use the incident to improve the next response. Success can be assessed against agreed measures such as time to detect, acknowledge and restore, actionable-alert rate, recurrence and completion of post-incident actions.
 
+## Operational support, resilience, patching and disaster recovery
+
+The proposed service extends beyond initial implementation and incident response. We can support the customer's ongoing operational assurance programme, helping maintain the monitoring platform, assess infrastructure readiness, coordinate controlled maintenance and demonstrate that recovery arrangements work in practice. Zabbix and Grafana provide measurable before-and-after evidence throughout these activities.
+
+### Resilience testing
+
+Resilience testing establishes whether infrastructure and services can withstand component failure and continue operating or recover within agreed tolerances.
+
+| Test area | How we can help | Evidence |
+| --- | --- | --- |
+| Proxmox host failure | Plan and support controlled failover or workload recovery exercises on approved test systems or within agreed maintenance windows. | Guest availability, recovery times, capacity and service checks. |
+| Cluster resilience | Assess quorum, HA configuration, fencing behaviour and dependencies; test approved failure scenarios without deliberately compromising production safety. | Cluster health, failover results and identified single points of failure. |
+| Network and storage resilience | Coordinate approved tests of redundant network paths, storage availability and dependencies. | Connectivity, storage latency, service availability and failover behaviour. |
+| Monitoring platform resilience | Test Zabbix server failover, PostgreSQL recovery or failover, Grafana availability, proxy buffering and alert delivery where applicable. | Monitoring continuity, data gaps, recovery times and successful notifications. |
+| Application resilience | Work with service owners to validate business services during and after infrastructure failure scenarios. | Application health checks, transaction results and business acceptance. |
+
+Each exercise has an agreed scope, risk assessment, change approval, test script, abort criteria, recovery plan and named technical and business owners. Destructive or disruptive production testing is not undertaken without explicit authorisation. Where production risk is unacceptable, use a representative non-production environment or a tabletop exercise.
+
+### Operating system patching and lifecycle management
+
+We can provide ongoing patch assessment, planning and controlled execution for the monitoring platform's Linux operating systems and agreed supporting components. For the wider Proxmox and guest estate, we can provide visibility, readiness assessment, coordination and separately scoped patch execution support.
+
+1. **Assess:** Identify OS versions, outstanding updates, relevant advisories, reboot requirements and end-of-support dates using approved package inventory checks and existing customer tooling. Zabbix can collect and report configured update metrics; it is not itself a patch management engine.
+2. **Plan:** Agree patch priorities, maintenance windows, workload dependencies, compatibility checks, backups, available capacity and rollback or recovery procedures.
+3. **Test:** Validate updates in a representative staging environment or pilot group before progressing to wider deployment.
+4. **Execute:** Use approved customer tools, package managers or optional automation (for example Ansible with Git-managed configuration). For Proxmox clusters, follow supported upgrade procedures, maintain quorum and evacuate workloads where appropriate before patching one host at a time.
+5. **Validate:** Compare pre- and post-maintenance Zabbix and Grafana metrics, verify agent connectivity, cluster health, application availability and outstanding updates.
+6. **Report:** Record patch coverage, failures, outstanding exceptions, reboots and remediation actions. Link evidence to Jira change records and Confluence runbooks where those integrations are adopted.
+
+Emergency patching, major OS upgrades and remediation of unsupported platforms require separate risk assessment and agreed change authority. Snapshots may support certain rollback scenarios but are not a substitute for tested independent backups.
+
+### Disaster recovery testing
+
+Disaster recovery (DR) testing establishes whether systems, data and business services can be restored following a significant disruption. We can help design, coordinate, execute and document agreed recovery exercises, working alongside the customer's infrastructure, application and business continuity teams.
+
+| Recovery scenario | Proposed test |
+| --- | --- |
+| Loss of monitoring server | Rebuild or restore Zabbix and Grafana, reconnect data sources and agents, and verify collection and alert delivery. |
+| PostgreSQL data loss | Restore from an independent backup and, where configured, replay WAL to a defined recovery point; validate database and application consistency. |
+| Loss of a Proxmox guest | Restore an approved VM or container backup into an isolated recovery environment; validate configuration and service operation. |
+| Loss of a hypervisor | Exercise approved workload recovery or HA failover and confirm sufficient capacity on surviving infrastructure. |
+| Site-level disaster | Review recovery dependencies and coordinate a scoped recovery exercise or tabletop walkthrough against the customer's DR architecture. |
+
+Agree recovery time objectives (RTO) and recovery point objectives (RPO) for each service. Measure actual restoration time and recovered data age rather than assuming that a successful backup or a green dashboard demonstrates recoverability. Validate DNS, networking, credentials, storage and dependent services as well as the recovered application. Isolate test restores to avoid duplicate identities, unintended network effects or changes to live systems.
+
+### Operational assurance and reporting
+
+| Activity | Suggested cadence |
+| --- | --- |
+| Monitoring, automated alerts and configured backup health checks | Continuous or scheduled according to service criticality |
+| OS patch assessment and exception reporting | Weekly |
+| Planned monitoring-platform patching and validation | Monthly, subject to change approval |
+| Service health, capacity and improvement review | Monthly |
+| Scoped resilience or component recovery exercise | Quarterly, subject to an agreed test schedule |
+| Monitoring-platform backup restore and recovery exercise | At least annually; more frequently where recovery objectives require it |
+| Wider infrastructure or business-service DR exercise | Agreed with the customer's continuity programme, separately scoped where necessary |
+
+These are proposed planning cadences, not commitments to unlimited testing or patching across the entire estate.
+
+### Jira, Confluence, Git and AI in operational assurance
+
+Where adopted, Jira can track patch changes, resilience exercises, DR test tasks, exceptions and improvement actions. Confluence can hold approved test plans, recovery runbooks, exercise results and lessons learned. Optional Git integration provides version control for monitoring templates, infrastructure automation and recovery configuration, with approved CI/CD workflows where available.
+
+Proposed AI assistance can summarise patch assessments, compare pre- and post-test evidence, identify gaps in recovery documentation and draft exercise reports. Engineers and service owners validate conclusions, approve changes and sign off results. AI does not independently authorise or initiate disruptive tests or patching.
+
+### Scope of the annual maintenance agreement
+
+The indicative £36,000 annual standard maintenance agreement includes agreed monitoring-platform OS patching, lifecycle management, scoped monitoring-platform resilience and DR testing, technical assistance and service reviews within contracted engineering allowances. We can additionally support customer-wide patch coordination, resilience testing and DR exercises as a separately agreed service where effort, coverage, out-of-hours work or business-critical responsibilities exceed the standard allowance.
+
+The customer retains ownership of its wider estate, business continuity plans, change approvals and business acceptance unless explicitly delegated. Test frequency, covered systems, expected deliverables, staffing and any additional fees are agreed in the statement of work.
+
+**Business value:** move from monitoring availability to demonstrating operational readiness, with auditable patch management, measured resilience and tested recovery capabilities.
+
 ## Commercial proposal
 
 ### Indicative enterprise scope
@@ -415,12 +489,12 @@ Planning assumption: up to 50 Proxmox hypervisors and 500 virtual machines and c
 | Service | Annual fee |
 | --- | ---: |
 | Platform maintenance and administration | £6,000 |
-| Software patching and lifecycle management | £4,000 |
+| Monitoring-platform OS and software patching and lifecycle management | £4,000 |
 | Dashboard development and enhancement | £4,000 |
 | Monitoring and alerting optimisation | £4,000 |
 | AI integration maintenance | £5,000 |
 | Technical support and incident investigation | £8,000 |
-| Disaster recovery testing | £3,000 |
+| Scoped monitoring-platform resilience and disaster recovery testing | £3,000 |
 | Service reviews and reporting | £2,000 |
 | **Total** | **£36,000** |
 
@@ -494,7 +568,7 @@ Open source removes mandatory software licence fees for the selected community e
 | 4. Observability | Dashboards, alert thresholds, escalation, discovery and notification tests |
 | 5. AI pilot | Read-only incident investigation, runaway workload test and cost controls; approval-gated actions only after validation |
 | 6. Acceptance | Load test, failure/recovery test, access review, handover and agreed operational baseline |
-| 7. Ongoing service | Maintenance, incident support, monthly reviews and improvement backlog |
+| 7. Ongoing service | Maintenance, OS patching, scoped resilience and DR testing, incident support, monthly reviews and improvement backlog |
 
 ### Success measures
 
