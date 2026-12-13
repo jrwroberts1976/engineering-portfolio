@@ -2,13 +2,16 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 const stages = [
-  ['Discover','Understand business-critical services, dependencies, existing recovery capability and ownership.'],
-  ['Design','Agree recovery priorities, RTO/RPO, independent backup arrangements and recovery architecture.'],
-  ['Prepare','Document executable runbooks, access, recovery environments and approved automation.'],
-  ['Exercise','Conduct an agreed tabletop or controlled technical recovery test, capturing actual results.'],
+  ['Discover','Understand critical services, dependencies, patch exposure, operational risks and existing recovery capability.'],
+  ['Design','Agree a resilience strategy covering maintenance, patching, availability, recovery priorities and RTO/RPO.'],
+  ['Prepare','Design patching workflows, executable runbooks, ownership, recovery environments and approved automation.'],
+  ['Exercise','Validate agreed patching, service failover and recovery scenarios; capture evidence of actual results.'],
   ['Improve','Deliver findings, prioritised corrective actions and a repeatable assurance schedule.'],
 ];
 const coverage = [
+  { title:'Patching strategy & lifecycle', body:'Review OS, hypervisor, database, middleware, application and firmware patching; asset coverage, risk-based prioritisation, supported versions, maintenance windows, exceptions and evidence of successful deployment.' },
+  { title:'Monitoring & service health', body:'Assess monitoring coverage, alert quality, service dependencies, operational dashboards, capacity, backup alerts and escalation. Identify gaps in application and bespoke business-process checks.' },
+  { title:'Change & incident management', body:'Review change approvals, impact assessment, pilot deployment, rollback, incident escalation, communication, post-incident reviews and closure of preventative actions.' },
   { title:'Business impact & recovery objectives', body:'Work with service owners to identify the impact of downtime, acceptable data loss, recovery sequence, dependencies and decision authority.' },
   { title:'Backup & restore assurance', body:'Review backup coverage, retention, encryption, independent copies, protected credentials and restore evidence. A successful backup job is not proof of a usable restore.' },
   { title:'Recovery architecture', body:'Evaluate alternate sites, cloud recovery, replication, cold/warm/hot standby, network access, DNS, identity and capacity. Distinguish BAU high availability from disaster recovery.' },
@@ -17,11 +20,13 @@ const coverage = [
   { title:'Governance & ownership', body:'Establish invocation criteria, recovery roles, escalation, communication, supplier dependencies, evidence retention, corrective actions and review cycles.' },
 ];
 const packages = [
-  { name:'DR Readiness Assessment', audience:'Establish where you stand', fee:'£10,000', scope:'Up to 3 priority services; remote discovery and evidence review, up to 8 consultancy days.', items:['Business-impact and recovery-objective workshop','Existing backup, DR and dependency review','Risk and readiness assessment','Prioritised improvement roadmap'], output:'Executive findings and technical action plan', note:'No live recovery exercise or implementation included.' },
-  { name:'DR Design & Runbooks', audience:'Build an executable recovery plan', fee:'£25,000', scope:'Up to 5 priority services; up to 18 consultancy days.', items:['Readiness assessment and target recovery architecture','Dependency map and recovery sequencing','Agreed RTO/RPO and recovery decision matrix','Practical recovery runbooks and one tabletop exercise'], output:'Recovery design, runbooks and exercise report', note:'Infrastructure deployment and technical failover testing separately scoped.' },
-  { name:'Enterprise DR Programme', audience:'Complete recovery design and validation', fee:'£50,000', scope:'Up to 8 priority services; up to 35 consultancy days, up to two agreed isolated technical exercises.', items:['DR design, runbooks and readiness review','Approved restore and recovery exercises','Measured RTO/RPO results and service-owner validation','Findings, remediation backlog and management report'], output:'Evidence pack and recovery validation report', note:'Production failover, major remediation and repeat tests separately quoted.' },
+  { name:'Operational Resilience Assessment', audience:'Establish where you stand', fee:'£10,000', scope:'Up to 3 priority services; remote discovery and evidence review, up to 8 consultancy days.', items:['Business-impact and recovery-objective workshop','Backup, DR and dependency review','Patching strategy, lifecycle and monitoring gap assessment','Prioritised improvement roadmap'], output:'Executive findings and technical action plan', note:'No live recovery exercise or implementation included.' },
+  { name:'Resilience Strategy & Runbooks', audience:'Build an executable recovery plan', fee:'£25,000', scope:'Up to 5 priority services; up to 18 consultancy days.', items:['Resilience assessment and target recovery architecture','Risk-based patching strategy and lifecycle roadmap','Dependency map and recovery sequencing','Agreed RTO/RPO and recovery decision matrix','Practical recovery runbooks and one tabletop exercise'], output:'Resilience strategy, patching policy, runbooks and exercise report', note:'Infrastructure deployment and technical failover testing separately scoped.' },
+  { name:'Enterprise Operational Resilience Programme', audience:'Integrated resilience design and validation', fee:'£50,000', scope:'Up to 8 priority services; up to 35 consultancy days, up to two agreed isolated technical exercises.', items:['Operational resilience assessment and DR design','OS and application patching strategy and lifecycle roadmap','Monitoring, change and incident management review','Approved restore and recovery exercises','Measured RTO/RPO results and service-owner validation','Findings, remediation backlog and management report'], output:'Resilience roadmap, recovery evidence and executive assurance report', note:'Production failover, major remediation and repeat tests separately quoted.' },
 ];
 const scenarios = [
+  ['Failed patch or application upgrade','Exercise an agreed rollback or forward-recovery procedure in an isolated environment; validate service health and data consistency.'],
+  ['Planned maintenance and component failure','Review or exercise an approved rolling maintenance or failover scenario, measuring interruption and available capacity.'],
   ['Server / virtual machine loss','Rebuild or restore an approved representative system; validate identity, connectivity and service health.'],
   ['Database loss or corruption','Restore a known-good backup or point-in-time copy where supported; check integrity and application consistency.'],
   ['Site or region outage','Exercise an alternate recovery environment and dependencies, using tabletop or isolated recovery according to risk.'],
@@ -29,46 +34,60 @@ const scenarios = [
   ['Destructive incident','Assess recovery from protected backups in a clean environment with appropriate security and incident-response specialists.'],
 ];
 ---
-<BaseLayout title="Disaster Recovery Consultancy" description="Independent disaster recovery consultancy: readiness assessments, recovery architecture, practical runbooks, measured restore exercises and ongoing operational assurance.">
+<BaseLayout title="Operational Resilience & Disaster Recovery Consultancy" description="Technical operational resilience consultancy covering patching strategy, lifecycle management, monitoring, change controls, disaster recovery design and practical validation.">
   <div class="dr">
     <section class="dr-hero"><div class="container">
       <a class="back" href="/projects/">← Engineering projects</a>
       <div class="hero-grid">
         <div>
-          <p class="eyebrow">Disaster recovery consultancy</p>
-          <h1>Don't just back up. <span>Prove you can recover.</span></h1>
-          <p class="lead">Independent technical consultancy to help organisations understand their recovery risks, design practical disaster recovery plans and demonstrate that critical services can be restored when it matters.</p>
-          <div class="button-row"><a class="button button-primary" href="/contact/">Discuss your recovery requirements</a><a class="button button-secondary" href="#packages">Explore consultancy packages</a></div>
+          <p class="eyebrow">Operational resilience &amp; disaster recovery consultancy</p>
+          <h1>Keep critical services running. <span>Be ready to recover.</span></h1>
+          <p class="lead">Independent technical consultancy to help organisations reduce avoidable disruption, maintain supported and resilient infrastructure, and demonstrate that critical services can recover when failures occur. From patching strategy and operational controls to practical disaster recovery validation.</p>
+          <div class="button-row"><a class="button button-primary" href="/contact/">Discuss your resilience requirements</a><a class="button button-secondary" href="#packages">Explore consultancy packages</a></div>
           <p class="small">Discovery-led engagement · On-premises, cloud and hybrid · Proposed commercial services</p>
         </div>
         <figure class="architecture">
-          <div class="figure-top"><span>RECOVERY BY DESIGN</span><small>Illustrative recovery model</small></div>
-          <div class="estate"><div><strong>Production services</strong><small>Business applications &amp; data</small></div><div><strong>Recovery evidence</strong><small>Dependencies &amp; objectives</small></div></div>
-          <div class="connector"><span>Protected copies · independent access</span></div>
-          <div class="estate"><div class="accent"><strong>Recovery environment</strong><small>Alternate failure domain</small></div><div><strong>Recovery runbooks</strong><small>Sequenced rebuild &amp; restore</small></div></div>
+          <div class="figure-top"><span>OPERATIONAL RESILIENCE BY DESIGN</span><small>Illustrative assurance model</small></div>
+          <div class="estate"><div><strong>Production services</strong><small>Business applications &amp; data</small></div><div><strong>Operational controls</strong><small>Patching · monitoring · change</small></div></div>
+          <div class="connector"><span>Prevent · detect · prepare</span></div>
+          <div class="estate"><div class="accent"><strong>Availability &amp; recovery</strong><small>HA · independent backups · DR</small></div><div><strong>Operational runbooks</strong><small>Maintenance · failover · restore</small></div></div>
           <div class="connector"><span>Exercise · measure · validate</span></div>
           <div class="estate"><div><strong>Technical validation</strong><small>Data integrity &amp; service checks</small></div><div><strong>Business acceptance</strong><small>Measured recovery &amp; sign-off</small></div></div>
           <div class="target"><div><strong>RTO</strong><small>Target time to restore service</small></div><div><strong>RPO</strong><small>Maximum acceptable data loss measured in time</small></div></div>
-          <figcaption>Actual recovery time and recoverable data age are measured during agreed exercises; targets are not guaranteed until capability is demonstrated and contracted.</figcaption>
+          <figcaption>Review preventative controls and measure recovery capability during agreed exercises. Findings are evidence of tested conditions, not guarantees of future availability.</figcaption>
         </figure>
       </div>
-      <div class="hero-facts"><div><strong>Assess</strong><span>Understand recovery risk</span></div><div><strong>Design</strong><span>Build practical recovery plans</span></div><div><strong>Test</strong><span>Measure actual recovery</span></div><div><strong>Improve</strong><span>Close resilience gaps</span></div></div>
+      <div class="hero-facts"><div><strong>Assess</strong><span>Understand operational risk</span></div><div><strong>Design</strong><span>Design maintenance &amp; recovery</span></div><div><strong>Test</strong><span>Validate service resilience</span></div><div><strong>Improve</strong><span>Close resilience gaps</span></div></div>
     </div></section>
-    <nav class="dr-nav" aria-label="Disaster recovery proposal navigation"><div class="container"><a href="#coverage">Consultancy scope</a><a href="#approach">Delivery approach</a><a href="#packages">Packages &amp; pricing</a><a href="#testing">Recovery testing</a><a href="#deliverables">Deliverables</a></div></nav>
+    <nav class="dr-nav" aria-label="Operational resilience proposal navigation"><div class="container"><a href="#coverage">Consultancy scope</a><a href="#patching">Patching strategy</a><a href="#approach">Delivery approach</a><a href="#packages">Packages &amp; pricing</a><a href="#testing">Recovery testing</a><a href="#deliverables">Deliverables</a></div></nav>
     <section class="section" id="coverage"><div class="container">
-      <div class="section-heading"><p class="eyebrow">What we assess</p><h2>Recovery is a business capability.</h2><p>We connect technical infrastructure to business impact, so recovery plans reflect the services your organisation actually depends on.</p></div>
+      <div class="section-heading"><p class="eyebrow">What we assess</p><h2>Resilience is a business capability.</h2><p>We connect preventative maintenance, operational monitoring, change management and recovery to the business services your organisation depends on.</p></div>
       <div class="cards">{coverage.map(x => <article class="panel"><h3>{x.title}</h3><p>{x.body}</p></article>)}</div>
-      <div class="feature"><div><h3>High availability is not disaster recovery.</h3><p>Clustering and replication may protect against component failure and planned maintenance. They do not necessarily protect against site loss, destructive changes or corrupted data. DR requires an independent recovery strategy.</p></div><div><h3>IT recovery supports business continuity.</h3><p>Our scope is technical service recovery. Business continuity, crisis communications, regulatory obligations and cyber incident response remain with the customer's designated owners and specialists.</p></div></div>
+      <div class="feature"><div><h3>High availability is not disaster recovery.</h3><p>Clustering and replication may protect against component failure and planned maintenance. They do not necessarily protect against site loss, destructive changes or corrupted data. DR requires an independent recovery strategy.</p></div><div><h3>IT recovery supports business continuity.</h3><p>Our scope is technical operational resilience and service recovery. Business continuity, crisis communications, regulatory obligations and cyber incident response remain with the customer's designated owners and specialists.</p></div></div>
+    </div></section>
+    <section class="section section-soft" id="patching"><div class="container">
+      <div class="section-heading"><p class="eyebrow">Patching strategy review</p><h2>Reduce risk without creating avoidable downtime.</h2><p>Review how the customer identifies, prioritises, tests, deploys and validates updates across the estate. A successful strategy balances vulnerability exposure, service availability, compatibility and recoverability; patching is a controlled operational process rather than simply a scheduled reboot.</p></div>
+      <div class="table-wrap" role="region" aria-label="Patching strategy review scope" tabindex="0"><table><thead><tr><th scope="col">Review area</th><th scope="col">Consultancy assessment and recommendation</th></tr></thead><tbody>
+        <tr><th scope="row">Estate coverage</th><td>Reconcile inventory with patch tooling; identify unmanaged assets and owners. Cover Linux/UNIX, Windows, hypervisors, databases, middleware, applications, container images and firmware where agreed.</td></tr>
+        <tr><th scope="row">Prioritisation &amp; exceptions</th><td>Use vendor advisories, exploitability, exposure, service criticality and compensating controls to set risk-based remediation targets. Agree an emergency change route, exception owner, expiry and review cadence.</td></tr>
+        <tr><th scope="row">Deployment strategy</th><td>Review test environments, pilot groups, phased rollout, dependency ordering, blackout periods, maintenance windows and business-owner communications.</td></tr>
+        <tr><th scope="row">Availability during maintenance</th><td>Review cluster quorum, spare capacity, replication, workload evacuation, load-balancer draining and rolling patch design. Agree tolerable interruptions; zero downtime is an objective where feasible, not a guarantee.</td></tr>
+        <tr><th scope="row">Application &amp; database lifecycle</th><td>Review vendor support matrices, dependencies, end-of-life versions, major upgrades and schema migrations. Design a supported upgrade roadmap and distinct recovery plans for changes that cannot be reversed in place.</td></tr>
+        <tr><th scope="row">Automation &amp; controls</th><td>Review existing tools such as Ansible, cloud patch services, Windows update management and approved vendor utilities. Standardise pre-checks, approvals, controlled execution, health checks and auditable results.</td></tr>
+        <tr><th scope="row">Rollback &amp; recovery</th><td>Confirm recoverable backups, rollback or forward-recovery methods, stop criteria, change ownership and post-change validation. Test representative failure scenarios before production use.</td></tr>
+        <tr><th scope="row">Compliance &amp; reporting</th><td>Establish meaningful measures: assessed asset coverage, applicable patches, overdue critical updates, failed deployments, pending reboots, approved exceptions and unsupported versions. Missing data is not evidence of compliance.</td></tr>
+      </tbody></table></div>
+      <div class="feature"><div><h3>Proposed operating cadence</h3><p>Continuous or scheduled inventory and vulnerability evidence collection; weekly risk and advisory review; planned monthly maintenance where appropriate; expedited emergency patching according to agreed risk; quarterly lifecycle and exception review. Targets must be agreed against the customer's service and supplier requirements.</p></div><div><h3>Practical deliverables</h3><p>A patching strategy and policy, accountable ownership, asset coverage baseline, risk-based remediation targets, maintenance calendar, pilot and rollout procedure, validation and rollback runbooks, exception process, reporting measures and a prioritised improvement plan. Implementation and ongoing patch execution are separately scoped.</p></div></div>
     </div></section>
     <section class="section section-soft" id="approach"><div class="container">
-      <div class="section-heading"><p class="eyebrow">Our delivery approach</p><h2>From assessment to recovery evidence.</h2><p>Work with your existing IT teams and suppliers. Start with a bounded scope, establish success criteria and proceed through controlled, authorised changes.</p></div>
+      <div class="section-heading"><p class="eyebrow">Our delivery approach</p><h2>From assessment to operational assurance.</h2><p>Work with your existing IT teams and suppliers. Start with a bounded scope, establish success criteria and proceed through controlled, authorised changes.</p></div>
       <ol class="stages">{stages.map(([title,body],i) => <li><span>{String(i+1).padStart(2,'0')}</span><h3>{title}</h3><p>{body}</p></li>)}</ol>
       <div class="feature"><div><h3>Technology-independent design</h3><p>Proxmox, VMware, Hyper-V, Linux/UNIX and Windows, databases, containers and cloud services including AWS and Azure. Work with existing backup products and vendor capabilities; specialist technologies are subject to discovery and appropriate expertise.</p></div><div><h3>Recovery without the original management plane</h3><p>Consider access, offline runbooks, DNS, identity, backup encryption keys and infrastructure definitions. Validate break-glass access and recovery dependencies before a disaster, not during one.</p></div></div>
     </div></section>
     <section class="section" id="packages"><div class="container">
-      <div class="section-heading"><p class="eyebrow">Indicative consultancy fees</p><h2>Choose the level of assurance you need.</h2><p>The flagship Enterprise DR Programme is a complete recovery design and validation engagement from £50,000. Standalone assessment and design packages offer a paid route into the full programme; annual assurance provides ongoing recovery governance and testing. Final fees and acceptance criteria are agreed after discovery.</p></div>
+      <div class="section-heading"><p class="eyebrow">Indicative consultancy fees</p><h2>Choose the level of assurance you need.</h2><p>The flagship Enterprise Operational Resilience Programme brings preventative maintenance, operational controls, DR design and recovery validation into one engagement from £50,000. Standalone assessments and strategy engagements provide a route into the full programme. Annual assurance keeps the strategy under review. Final fees and acceptance criteria are agreed after discovery.</p></div>
       <div class="cards packages">{packages.map((p,i) => <article class:list={['panel','package',{'featured':i===2}]}><p class="plan-who">{p.audience}</p><h3>{p.name}</h3><div class="plan-price"><small>From</small> {p.fee}</div><p>{p.scope}</p><ul>{p.items.map(item => <li>{item}</li>)}</ul><div class="plan-bottom"><strong>{p.output}</strong><small>{p.note}</small><a href="/contact/" class="button button-secondary">Discuss this package</a></div></article>)}</div>
-      <div class="assurance"><div><p class="eyebrow">Optional recurring consultancy</p><h3>Annual DR Assurance</h3><p>A named consultancy engagement with monthly recovery-readiness reviews, quarterly governance reporting, one annual tabletop exercise, up to two agreed isolated restore exercises, runbook maintenance and a prioritised action register. Up to 25 consultancy days per year across up to eight agreed priority services. Additional exercises, remediation and live failover are separately scoped.</p><a href="/contact/">Discuss annual assurance →</a></div><div><span class="small">From</span><div class="fee">£40,000/year</div></div></div>
+      <div class="assurance"><div><p class="eyebrow">Optional recurring consultancy</p><h3>Annual Operational Resilience Assurance</h3><p>A named consultancy engagement with monthly operational resilience and patch-compliance evidence reviews, quarterly governance and lifecycle reporting, one annual tabletop exercise, up to two agreed isolated restore exercises, strategy and runbook maintenance and a prioritised action register. Reviews cover agreed monitoring, change, incident and recovery controls; routine patch execution is not included. Up to 25 consultancy days per year across up to eight agreed priority services. Additional exercises, patch implementation, remediation and live failover are separately scoped.</p><a href="/contact/">Discuss annual assurance →</a></div><div><span class="small">From</span><div class="fee">£40,000/year</div></div></div>
       <p class="small">Indicative enterprise engagement fees, based on defined outcomes and engineering effort rather than a day-rate-only service. These are proposed commercial prices, not a binding quote or independently benchmarked market rates. Consultancy days are planning allowances, not elapsed completion promises. All fees exclude VAT where applicable, travel, cloud resources, hardware, software, vendor fees, production implementation, emergency call-outs and out-of-scope work. These packages do not provide an on-call service or guarantee recovery outcomes. Implementation and remediation can be quoted separately.</p>
     </div></section>
     <section class="section section-soft" id="testing"><div class="container">
@@ -80,12 +99,14 @@ const scenarios = [
       <div class="section-heading"><p class="eyebrow">Tangible outcomes</p><h2>Documents your team can actually use.</h2><p>Deliver practical, customer-owned artefacts at the level included in the selected engagement.</p></div>
       <div class="deliverables">
         {[
-          ['Executive readiness report','Business risks, recovery gaps, priorities and recommendations for investment.'],
+          ['Executive readiness report','Business risks, resilience and recovery gaps, priorities and recommendations for investment.'],
+          ['Patching strategy & lifecycle roadmap','Risk-based patch targets, maintenance calendar, deployment rings, validation, rollback, exception governance and supported-version roadmap.'],
+          ['Operational controls assessment','Monitoring coverage, change and incident workflows, service dependencies, ownership, capacity and availability improvements.'],
           ['Service recovery matrix','Critical services, owners, dependencies, target RTO/RPO, recovery method and validation criteria.'],
           ['Recovery architecture & runbooks','Recovery sequence, commands or approved procedures, roles, decisions, escalation, dependencies and rollback/failback.'],
           ['Exercise evidence pack','Approved scenario, timeline, measured outcomes, observed data loss, service checks and open limitations.'],
           ['Remediation & improvement register','Prioritised actions with accountable owners, target dates and retest criteria.'],
-          ['Ongoing assurance plan','Review cadence, restore-test schedule, monitoring controls and change-driven revalidation.']
+          ['Ongoing assurance plan','Review cadence, patch compliance evidence, restore-test schedule, monitoring controls and change-driven revalidation.']
         ].map(([title,body]) => <article class="panel"><h3>{title}</h3><p>{body}</p></article>)}
       </div>
       <details class="technical"><summary>Technical scope, responsibilities and monitoring integration</summary><div class="detail-body">
@@ -95,7 +116,7 @@ const scenarios = [
         <h3>Customer responsibilities and scope boundaries</h3><p>The customer provides service owners, authorised access, existing documentation, backup and recovery infrastructure, supplier coordination, approvals and business validation. We provide the agreed assessment, design, exercise facilitation or technical execution and evidence. Where expertise, staffing or authorisations are unavailable, scope a specialist partner or report the gap. No certification, regulatory compliance, cyber forensics, emergency recovery retainer or guaranteed failover is implied.</p>
       </div></details>
     </div></section>
-    <section class="section final"><div class="container final-grid"><div><p class="eyebrow">Start with a conversation</p><h2>How confident are you that your business can recover?</h2><p>Tell us which services matter most, what recovery commitments you have made and when you last demonstrated a successful restore. We can agree a focused assessment or recovery validation engagement.</p></div><a class="button button-primary" href="/contact/">Arrange a DR discovery conversation</a></div></section>
+    <section class="section final"><div class="container final-grid"><div><p class="eyebrow">Start with a conversation</p><h2>How resilient are your critical business services?</h2><p>Tell us which services matter most, how you maintain and patch them, what operational risks concern you and when you last demonstrated a successful recovery. We can agree a focused assessment or a wider resilience programme.</p></div><a class="button button-primary" href="/contact/">Arrange a resilience discovery conversation</a></div></section>
   </div>
 </BaseLayout>
 <style>
