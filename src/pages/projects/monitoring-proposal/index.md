@@ -33,6 +33,7 @@ The value is in the integration, engineering, operational design and ongoing ser
 ## Explore the proposal
 
 - [Architecture and AI incident example](#architecture-and-ai-integration)
+- [From initial alert to incident wash-up](#from-initial-alert-to-incident-wash-up)
 - [Commercial proposal and hosting costs](#commercial-proposal)
 - [Governance, risk and delivery](#governance-risk-and-delivery)
 
@@ -95,6 +96,54 @@ Event-driven analysis rather than continuous AI processing limits usage and cost
 - [Proxmox VE documentation](https://pve.proxmox.com/pve-docs/)
 - [Zabbix Proxmox integration](https://www.zabbix.com/integrations/proxmox)
 - [Grafana Zabbix data source](https://grafana.com/grafana/plugins/alexanderzobnin-zabbix-app/)
+
+## From initial alert to incident wash-up
+
+The proposed service supports the entire incident lifecycle, not just the generation of an alert. By bringing together Zabbix event data, Grafana visualisations, Proxmox infrastructure telemetry and proposed AI-assisted analysis, we can help the customer's service desk, technical teams and incident managers move from detection to restoration and continuous improvement.
+
+### Incident lifecycle: how we can help
+
+| Stage | How we can help | Outcome |
+| --- | --- | --- |
+| 1. Detection and notification | Configure Zabbix triggers, severity, dependencies and escalation routes. Include the affected host or guest, threshold, event time and dashboard link in the notification. | An actionable initial alert with less unnecessary noise. |
+| 2. Triage and incident creation | Help establish impact, urgency, affected services and ownership using infrastructure relationships and Grafana evidence. Where an approved ITSM integration exists, create or enrich a ticket with the relevant event ID and metrics. | A prioritised incident assigned to the appropriate team. |
+| 3. Investigation and diagnosis | Provide historical baselines, host and guest metrics, related alerts and available application or process evidence. Proposed AI analysis can summarise evidence, suggest hypotheses and identify missing information. | Faster, evidence-led investigation with a clearer view of potential root causes. |
+| 4. Escalation and communication | Support technical escalation and supply timestamped evidence for the incident manager. Proposed AI can draft stakeholder updates covering impact, actions, outstanding risks and the next update. | Consistent communication and a shared operational picture. |
+| 5. Mitigation and service restoration | Recommend tested runbooks and help assess recovery options, such as cancelling a runaway query or applying resource limits. Approved operators retain change authority; automation must be separately authorised and validated. | Controlled restoration with an auditable record of actions. |
+| 6. Recovery validation | Compare post-recovery metrics against baselines; confirm alerts have cleared, dependent guests are healthy and application or business service checks have passed. | Evidence of recovery rather than relying solely on a cleared alert. |
+| 7. Incident wash-up and problem management | Assemble a timeline of events, decisions, actions and recovery evidence. Proposed AI can draft a blameless post-incident review for human validation. Help identify contributing factors, monitoring gaps and improvement actions. | A reusable incident record and accountable improvement plan. |
+| 8. Continuous improvement | Review alert quality, thresholds, dashboards, runbooks and recurring incidents. Track agreed actions with named owners, due dates and validation criteria through the customer's existing governance process. | Reduced repeat incidents and demonstrable operational improvement. |
+
+### Practical example: a runaway AI query
+
+The following timeline is illustrative, not a measured incident or a promised response SLA.
+
+| Time | Event and service contribution |
+| --- | --- |
+| 10:00 | Zabbix detects sustained CPU saturation on a Proxmox guest and contention on its hypervisor. |
+| 10:03 | The operations team receives an enriched alert and opens or updates the incident. Grafana shows affected workloads and the performance baseline. |
+| 10:07 | Proposed AI-assisted investigation correlates process metrics and application logs, identifying a suspected runaway query for an engineer to validate. |
+| 10:12 | An authorised operator cancels the offending request using the agreed recovery procedure. |
+| 10:20 | Zabbix and Grafana confirm resource utilisation has normalised; service owners validate application recovery. |
+| Post-incident | The incident manager reviews the timeline and approves the wash-up, including actions to introduce query timeouts, resource limits, runbook improvements and additional application monitoring where appropriate. |
+
+### Incident wash-up deliverables
+
+We can support the customer with a structured incident review containing:
+
+- Executive summary, incident severity and confirmed business impact.
+- Timestamped event and decision chronology, with references to Zabbix events, Grafana evidence and relevant Proxmox or guest telemetry.
+- Detection, acknowledgement and restoration times, where recorded.
+- Confirmed root cause or explicitly labelled hypotheses, contributing factors and evidence gaps.
+- Recovery actions, approvals and service validation results.
+- Lessons learned, monitoring improvements, preventive controls and a tracked action register.
+- A management-ready summary and a technical record for knowledge transfer.
+
+### Operational boundaries and service value
+
+The monitoring platform can detect and notify 24/7. Human incident assistance is delivered within the agreed support hours, scope and response targets; the customer retains incident command, business communications approval and production change authority unless explicitly delegated. ITSM integration, AI-generated reports and automated remediation are proposed enhancements subject to discovery, testing and approval. Ordinary monitoring and alerting continue independently of AI availability.
+
+The value is not simply knowing when something has gone wrong. It is helping teams establish what happened, restore service safely, demonstrate recovery and use the incident to improve the next response. Success can be assessed against agreed measures such as time to detect, acknowledge and restore, actionable-alert rate, recurrence and completion of post-incident actions.
 
 ## Commercial proposal
 
