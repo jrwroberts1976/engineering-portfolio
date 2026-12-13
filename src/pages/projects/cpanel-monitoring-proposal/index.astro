@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const audiences = [
+  { title: 'Hosting providers', copy: 'See server health, shared service dependencies and customer impact across your cPanel estate. Prioritise incidents and support capacity decisions.' },
+  { title: 'Resellers & agencies', copy: 'Monitor the websites you manage across different hosting providers. Offer customer-specific reporting and a proactive maintenance service.' },
+  { title: 'Website & business owners', copy: 'Know when your website, certificates, email endpoints or important application functions stop working, even without server administrator access.' },
+];
+const coverage = [
+  { area:'Websites & DNS', checks:'HTTP/HTTPS availability, response time, expected content, DNS resolution and certificate expiry.', shared:'External checks', admin:'External + internal checks' },
+  { area:'cPanel / WHM', checks:'Permitted account inventory, service status, disk quota and account usage.', shared:'Account API if enabled', admin:'Scoped WHM API' },
+  { area:'Web & PHP services', checks:'Apache, Nginx or LiteSpeed, PHP-FPM, workers, errors and service availability.', shared:'Website symptoms / permitted logs', admin:'Agent and service metrics' },
+  { area:'Databases', checks:'MySQL or MariaDB availability, connections, performance and capacity.', shared:'Permitted application/database checks', admin:'Approved DB monitoring' },
+  { area:'Email', checks:'SMTP and IMAP availability, TLS, Exim queue depth and delivery errors.', shared:'External protocol checks', admin:'Queue and service metrics' },
+  { area:'Storage & backups', checks:'Capacity, quota, backup completion, freshness and failure evidence.', shared:'Permitted account evidence', admin:'Server and backup integration' },
+  { area:'WordPress & applications', checks:'Safe synthetic requests, application errors, scheduled tasks and customer-specific health indicators.', shared:'Approved account checks', admin:'Deeper agent/API checks' },
+];
+const plans = [
+  { name:'Essential', who:'Individual websites & small portfolios', desc:'External monitoring without requiring root access.', items:['Website availability and response times','DNS and TLS certificate checks','Configured email or webhook alerts','Availability and performance reporting'], quote:'Per monitored website / endpoint' },
+  { name:'Professional', who:'Agencies, resellers & business-critical sites', desc:'More diagnostic context and client-specific checks.', items:['Everything in Essential','Permitted cPanel account API and application checks','Selected logs, scheduled jobs and backups where accessible','Customer-specific dashboards and agreed incident assistance'], quote:'Per portfolio and agreed check scope' },
+  { name:'Enterprise', who:'Hosting providers & larger estates', desc:'A managed operational assurance service.', items:['Everything in Professional','Approved WHM inventory and agent-based server monitoring','Dependency mapping, capacity and incident workflow','Scoped patching, resilience and DR assurance; optional AI'], quote:'Per estate and agreed support commitment' },
+];
+const stages = [
+  ['Detect','Identify an outage, error trend or capacity threshold.'],
+  ['Correlate','Link affected domains, services and hosting servers.'],
+  ['Respond','Route evidence to the appropriate hosting or application owner.'],
+  ['Validate','Recheck availability and agreed business functions.'],
+  ['Improve','Document the cause, actions and preventative changes.'],
+];
+---
+<BaseLayout title="cPanel Hosting Monitoring & Operational Assurance" description="Proactive cPanel and WHM monitoring for hosting providers, resellers and website owners. Website, email, application, backup and bespoke checks using Zabbix and Grafana.">
+  <div class="hosting">
+    <section class="hosting-hero">
+      <div class="container">
+        <a class="back" href="/projects/">← Engineering projects</a>
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Managed monitoring for cPanel &amp; WHM</p>
+            <h1>Know before your <span>customers call.</span></h1>
+            <p class="lead">Proactive monitoring for web hosting businesses, digital agencies and website owners. Bring websites, email, databases and hosting infrastructure into one operational view, with actionable alerts and engineering support tailored to your estate.</p>
+            <div class="button-row">
+              <a class="button button-primary" href="/contact/">Discuss your hosting estate</a>
+              <a class="button button-secondary" href="#packages">Explore service packages</a>
+            </div>
+            <p class="small">Proposed monitoring service · Works with existing hosting · No hosting migration required</p>
+          </div>
+          <figure class="architecture">
+            <div class="figure-top"><span>MONITORING YOUR HOSTING ESTATE</span><small>Illustrative architecture</small></div>
+            <div class="estate"><div><strong>Shared hosting</strong><small>Domains &amp; accounts</small></div><div><strong>VPS / dedicated</strong><small>cPanel &amp; WHM servers</small></div></div>
+            <div class="connector"><span>External checks · approved APIs · agents</span></div>
+            <div class="estate"><div class="accent"><strong>Zabbix</strong><small>Metrics · logs · alerts</small></div><div><strong>Grafana</strong><small>Dashboards · reporting</small></div></div>
+            <div class="connector"><span>Actionable service evidence</span></div>
+            <div class="estate"><div><strong>Hosting operations</strong><small>Estate-wide view</small></div><div><strong>Customer reporting</strong><small>Authorised account view</small></div></div>
+            <figcaption>Proposed integration with existing hosting. Coverage depends on access, supported interfaces and agreed monitoring scope.</figcaption>
+          </figure>
+        </div>
+        <div class="hero-facts"><div><strong>24/7</strong><span>Automated checks</span></div><div><strong>Agentless</strong><span>External website checks</span></div><div><strong>Bespoke</strong><span>Application &amp; business checks</span></div><div><strong>Flexible</strong><span>Local, cloud or SaaS</span></div></div>
+      </div>
+    </section>
+    <nav class="hosting-nav" aria-label="cPanel proposal navigation"><div class="container">
+      <a href="#customers">Who it helps</a><a href="#coverage">Monitoring coverage</a><a href="#packages">Packages</a><a href="#operations">Operations</a><a href="#technical">Technical details</a>
+    </div></nav>
+    <section class="section" id="customers"><div class="container">
+      <div class="section-heading"><p class="eyebrow">The business opportunity</p><h2>Better visibility. Better customer service.</h2><p>Detect faults earlier, distinguish a single website issue from a shared hosting failure, and give support teams evidence to investigate. Sell proactive monitoring as an additional managed service rather than relying on customer-reported outages.</p></div>
+      <div class="cards">{audiences.map(a => <article class="panel"><h3>{a.title}</h3><p>{a.copy}</p></article>)}</div>
+    </div></section>
+    <section class="section section-soft" id="coverage"><div class="container">
+      <div class="section-heading"><p class="eyebrow">What we monitor</p><h2>From the website to the hosting platform.</h2><p>Start with external checks and extend coverage as permissions allow. Shared hosting never requires unrestricted server access.</p></div>
+      <div class="table-wrap" role="region" aria-label="Monitoring coverage by hosting access" tabindex="0"><table><thead><tr><th scope="col">Service</th><th scope="col">Monitoring capability</th><th scope="col">Shared hosting</th><th scope="col">Provider / admin access</th></tr></thead><tbody>{coverage.map(x => <tr><th scope="row">{x.area}</th><td>{x.checks}</td><td>{x.shared}</td><td>{x.admin}</td></tr>)}</tbody></table></div>
+      <div class="feature"><div><p class="eyebrow">Beyond standard uptime</p><h3>Bespoke client checks</h3><p>A website returning HTTP 200 does not prove that its business functions are working. We can monitor agreed checkout journeys using safe test transactions, WordPress scheduled tasks, contact-form delivery via a designated test destination, feed freshness and customer application APIs.</p></div><div><p class="eyebrow">Evidence that matters</p><h3>Monitor the actual service</h3><p>Define expected content, success markers, deadlines and response thresholds with each customer. Test without creating real orders, sending unwanted messages or exposing customer data. Only approved and accessible evidence is collected.</p></div></div>
+    </div></section>
+    <section class="section" id="packages"><div class="container">
+      <div class="section-heading"><p class="eyebrow">Commercial offering</p><h2>A service that grows with your estate.</h2><p>Choose the depth of monitoring and operational support that fits your business. Proposed packages can be sold directly or, subject to vendor terms, through a hosting provider or agency.</p></div>
+      <div class="cards packages">{plans.map((p,i) => <article class:list={['panel','package',{'featured':i===1}]}><p class="plan-who">{p.who}</p><h3>{p.name}</h3><p>{p.desc}</p><ul>{p.items.map(item => <li>{item}</li>)}</ul><div class="plan-bottom"><strong>Tailored quotation</strong><small>{p.quote}</small><a href="/contact/" class="button button-secondary">Enquire about {p.name}</a></div></article>)}</div>
+      <p class="small">One-off onboarding and recurring service fees are agreed after discovery. Pricing depends on domain and server counts, check frequency, custom development, retention, reporting, support hours and SaaS consumption. No unlimited engineering or 24/7 human response commitment is implied. Hosting, vendor subscriptions and VAT are separate. This is a monitoring service, not a website hosting plan.</p>
+    </div></section>
+    <section class="section section-soft" id="operations"><div class="container">
+      <div class="section-heading"><p class="eyebrow">From alert to resolution</p><h2>Give support teams a clear next action.</h2><p>Use shared service dependencies to reduce duplicate customer alerts when a hosting component fails. Proposed AI assistance can correlate authorised metrics and selected logs; engineers remain responsible for diagnosis and approved changes.</p></div>
+      <ol class="stages">{stages.map(([title,copy],i) => <li><span>{String(i+1).padStart(2,'0')}</span><h3>{title}</h3><p>{copy}</p></li>)}</ol>
+      <div class="feature"><div><h3>Operational assurance</h3><p>For approved dedicated or VPS environments, scope OS and core service patching, compatibility checks, backups and recovery testing. Shared-hosting maintenance remains with the hosting provider. cPanel and application upgrades follow approved supported procedures; zero downtime is not guaranteed.</p></div><div><h3>Customer communications</h3><p>Optional Jira incident routing, Confluence runbooks and reviewed Git changes connect alerts to support tickets and follow-up actions. Agree notification recipients, escalation and service-owner sign-off. 24/7 automated monitoring is distinct from staffed support.</p></div></div>
+    </div></section>
+    <section class="section" id="technical"><div class="container">
+      <div class="section-heading"><p class="eyebrow">Technical delivery</p><h2>Integrate with the hosting you already use.</h2><p>Use the same Zabbix and Grafana platform, adapting collection and access to the hosting model. No requirement to replace cPanel or install agents on restricted shared hosting.</p></div>
+      <div class="deployment-grid">
+        <a class="panel deployment" href="/projects/monitoring-proposal/"><strong>Local hosting →</strong><span>Customer-controlled monitoring servers and database.</span></a>
+        <a class="panel deployment" href="/projects/cloud-monitoring-proposal/"><strong>Cloud-hosted →</strong><span>Customer cloud account with private connectivity.</span></a>
+        <a class="panel deployment" href="/projects/saas-monitoring-proposal/"><strong>SaaS →</strong><span>Zabbix Cloud and Grafana Cloud, vendor-managed central services.</span></a>
+      </div>
+      <details class="technical"><summary>Integration, security and sizing considerations</summary><div class="detail-body">
+        <h3>Collection and discovery</h3><p>Zabbix web scenarios monitor external HTTP/HTTPS endpoints. Use permitted cPanel UAPI for account information and scoped WHM API 1 functions, for example listaccts and servicestatus, for approved provider inventory and service checks. Map stable account and domain identifiers to host groups and templates. Use Zabbix agent or an approved proxy for OS, private APIs and log checks where access permits. Respect API limits, maintenance windows and customer permissions. Native Zabbix log monitoring captures selected messages, not comprehensive log aggregation.</p>
+        <h3>Tenant isolation and least privilege</h3><p>Use separately scoped API credentials, TLS and secure secret storage; cPanel API tokens may be disabled by the provider and may allow changes, so restrict collector behaviour and use minimum available privileges. Avoid broad WHM root credentials, session creation and token administration privileges. Customer dashboards and reports must enforce server-side data isolation. Dashboard filters alone are not an access boundary. Validate access with separate test accounts; use isolated data sources, organisations or instances when needed. Do not send private customer logs or secrets to unapproved AI services.</p>
+        <h3>Capacity and recovery</h3><p>Size by number of domains, accounts, check frequency, active items, history retention and log volume. For example, 1,000 domains with five single-value checks every minute represent roughly 83 values per second before additional web scenario metrics, infrastructure checks and logs. Use controlled onboarding and benchmark actual throughput. Self-managed deployments need appropriate PostgreSQL capacity and backup; SaaS uses vendor-managed storage with subscription limits. Test notification delivery, collector failure and approved configuration recovery. High availability for routine maintenance is not disaster recovery; independent backups, recovery objectives and restoration testing remain necessary.</p>
+        <h3>Implementation and acceptance</h3><p>Discover hosting access and critical domains; pilot representative shared and dedicated accounts; validate check accuracy, resource overhead, permissions and alert routing; then roll out in stages. Agree operational responsibilities, test coverage, retention, reporting and escalation before production handover. Any monitoring resale or white-label reporting is subject to applicable vendor terms.</p>
+        <p class="small">Technical references: <a href="https://api.docs.cpanel.net/">cPanel &amp; WHM developer portal</a> · <a href="https://docs.cpanel.net/whm/development/manage-api-tokens-in-whm/">WHM API tokens</a> · <a href="https://docs.cpanel.net/cpanel/security/manage-api-tokens-in-cpanel/">cPanel API tokens</a> · <a href="https://www.zabbix.com/documentation/current/en/manual/web_monitoring">Zabbix web monitoring</a> · <a href="https://www.zabbix.com/documentation/current/en/manual/config/items/itemtypes/http">HTTP agent checks</a>.</p>
+      </div></details>
+    </div></section>
+    <section class="section final"><div class="container final-grid"><div><p class="eyebrow">Next step</p><h2>Turn hosting uptime into a managed service.</h2><p>Start with your domain count, hosting access, key applications and support needs. We can scope a representative pilot and a tailored commercial proposal.</p></div><a class="button button-primary" href="/contact/">Arrange a discovery conversation</a></div></section>
+  </div>
+</BaseLayout>
+<style>
+  .hosting :global([id]){scroll-margin-top:150px}
+  .hosting-hero{padding:3rem 0 2.5rem;background:radial-gradient(ellipse at 85% 25%,rgba(36,146,232,.15),transparent 60%)}
+  .back{display:inline-block;color:var(--text-muted);text-decoration:none;font-size:.86rem;margin-bottom:2rem}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+  h1{font-size:clamp(3rem,6vw,5.4rem);letter-spacing:-.055em;line-height:1.02;margin:0}h1 span{color:var(--primary)}
+  .lead{color:var(--text-muted);font-size:1.1rem;max-width:650px;margin:1.3rem 0 1.5rem}
+  .small{font-size:.84rem;color:var(--text-muted);line-height:1.6;margin:1rem 0}
+  .architecture{margin:0;padding:1.35rem;border:1px solid var(--border-strong);border-radius:18px;background:linear-gradient(145deg,#13263e,#0a1829);box-shadow:var(--shadow)}
+  .figure-top{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}.figure-top span{font-size:.68rem;letter-spacing:.1em;font-weight:800;color:var(--primary)}.figure-top small{font-size:.7rem;color:var(--text-muted)}
+  .estate{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.estate>div{display:grid;text-align:center;padding:1rem .5rem;background:rgba(93,184,255,.045);border:1px solid var(--border-strong);border-radius:9px}.estate>div.accent{border-color:var(--primary)}.estate strong{font-size:.98rem}.estate small{font-size:.72rem;color:var(--text-muted)}
+  .connector{display:flex;align-items:center;justify-content:center;position:relative;min-height:2.8rem}.connector:before{content:'';height:100%;width:1px;position:absolute;background:var(--primary);opacity:.55}.connector span{font-size:.67rem;background:#102039;padding:0 .4rem;position:relative;color:var(--text-muted)}
+  figcaption{font-size:.72rem;color:var(--text-muted);margin-top:1rem}
+  .hero-facts{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--border);margin-top:2.6rem;padding:1rem 0}.hero-facts>div{display:grid;gap:.2rem;padding:0 1rem;border-right:1px solid var(--border)}.hero-facts>div:first-child{padding-left:0}.hero-facts>div:last-child{border:0}.hero-facts strong{font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.04em;line-height:1.2}.hero-facts span{font-size:.8rem;color:var(--text-muted)}
+  .hosting-nav{border-block:1px solid var(--border);background:var(--background-soft)}.hosting-nav .container{display:flex;gap:1.6rem;overflow-x:auto;padding-block:.9rem}.hosting-nav a{white-space:nowrap;color:var(--text-muted);font-size:.86rem;font-weight:700;text-decoration:none}.hosting-nav a:hover,.back:hover{color:var(--primary)}
+  .hosting .section{padding:4rem 0}.cards,.deployment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.panel{background:var(--surface);border:1px solid var(--border);padding:1.5rem;border-radius:14px;min-width:0}.panel h3{font-size:1.4rem;line-height:1.25;margin:.15rem 0 .6rem}.panel p{font-size:.94rem;color:var(--text-muted);margin:.4rem 0}
+  .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}.table-wrap:focus-visible{outline:2px solid var(--primary)}table{width:100%;border-collapse:collapse;min-width:690px;text-align:left;font-size:.9rem}th,td{padding:.85rem .95rem;vertical-align:top;border-bottom:1px solid var(--border)}thead th{background:var(--surface);color:var(--primary);font-size:.81rem}tbody th{font-weight:750;min-width:125px}td{color:var(--text-muted)}tr:last-child>*{border-bottom:0}
+  .feature{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1.6rem;padding:1.4rem 0 0;border-top:1px solid var(--border)}.feature h3{margin:.2rem 0;font-size:1.25rem}.feature p:not(.eyebrow){color:var(--text-muted);font-size:.94rem;margin:.5rem 0}
+  .package{display:flex;flex-direction:column}.package.featured{border-color:var(--primary)}.package .plan-who{color:var(--primary);font-size:.76rem;font-weight:700}.package h3{font-size:1.9rem;letter-spacing:-.035em;margin:.6rem 0}.package ul{padding-left:1.15rem;margin:1rem 0 1.5rem;color:var(--text-muted);font-size:.9rem}.package li{margin:.55rem 0}.plan-bottom{display:grid;gap:.3rem;margin-top:auto;padding-top:1rem;border-top:1px solid var(--border)}.plan-bottom small{color:var(--text-muted);font-size:.79rem}.plan-bottom .button{margin-top:.65rem;font-size:.88rem}
+  .stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;list-style:none;padding:0;margin:0}.stages li{padding-top:.8rem;border-top:2px solid var(--border-strong)}.stages span{font-size:.75rem;font-weight:800;color:var(--primary)}.stages h3{font-size:1.15rem;margin:.2rem 0}.stages p{font-size:.87rem;color:var(--text-muted);margin:.35rem 0}
+  .deployment{text-decoration:none;display:grid;gap:.35rem}.deployment strong{color:var(--primary)}.deployment span{font-size:.88rem;color:var(--text-muted)}.deployment:hover{border-color:var(--primary)}
+  .technical{border:1px solid var(--border);border-radius:12px;margin-top:1.25rem;background:var(--background-soft)}.technical summary{padding:1.15rem;cursor:pointer;font-weight:700}.detail-body{padding:.2rem 1.25rem 1.3rem}.detail-body h3{font-size:1.18rem;margin:1.15rem 0 .4rem}.detail-body p{color:var(--text-muted);font-size:.94rem;margin:.4rem 0}.detail-body a{color:var(--primary);overflow-wrap:anywhere}
+  .final{border-top:1px solid var(--border-strong);background:linear-gradient(135deg,rgba(36,146,232,.12),transparent 70%)}.final-grid{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}.final h2{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.04em;line-height:1.1;margin:.2rem 0}.final p:not(.eyebrow){color:var(--text-muted);max-width:760px}
+  @media(max-width:900px){.hero-grid,.final-grid{grid-template-columns:1fr}.architecture{max-width:650px}.hosting .section{padding:3rem 0}}
+  @media(max-width:680px){.cards,.feature,.deployment-grid{grid-template-columns:1fr}.hero-facts{grid-template-columns:1fr 1fr;gap:1rem}.hero-facts>div:nth-child(odd){padding-left:0}.hero-facts>div:nth-child(even){border:0}.stages{grid-template-columns:1fr;gap:.5rem}.stages li{border-top:0;border-left:2px solid var(--border-strong);padding:.2rem 0 .5rem 1rem}.hosting-hero{padding:2rem 0}.hosting .section{padding:2.5rem 0}}
+</style>
