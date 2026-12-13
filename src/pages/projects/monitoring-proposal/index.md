@@ -40,6 +40,7 @@ The value is in the integration, engineering, operational design and ongoing ser
 - [Optional Git integration](#optional-git-integration)
 - [Operational support, resilience, patching and disaster recovery](#operational-support-resilience-patching-and-disaster-recovery)
 - [Optional high-availability clustering for 24/7 BAU coverage](#optional-high-availability-clustering-for-247-bau-coverage)
+- [Core application upgrades and patch management](#core-application-upgrades-and-patch-management)
 - [Commercial proposal and hosting costs](#commercial-proposal)
 - [Governance, risk and delivery](#governance-risk-and-delivery)
 
@@ -493,6 +494,57 @@ We can provide ongoing patch assessment, planning and controlled execution for t
 
 Emergency patching, major OS upgrades and remediation of unsupported platforms require separate risk assessment and agreed change authority. Snapshots may support certain rollback scenarios but are not a substitute for tested independent backups.
 
+### Core application upgrades and patch management
+
+The ongoing support service includes lifecycle management of the monitoring applications themselves, not just their underlying operating systems. We will maintain an agreed version and dependency inventory, assess vendor release notes and security advisories, and plan supported upgrades to keep the platform reliable, secure and supportable.
+
+| Component | Maintenance and upgrade responsibilities |
+| --- | --- |
+| Zabbix server and frontend | Assess bug fixes, security releases and supported upgrade paths. Validate database schema changes, templates, discovery, trigger expressions, actions, APIs and notification delivery. |
+| Zabbix agents and proxies | Maintain a supported server/proxy/agent compatibility matrix. Roll out agent updates in controlled groups; upgrade proxies in the vendor-supported sequence and verify buffered data, connectivity and collection. |
+| Grafana | Maintain supported releases and review dashboard, data source, alerting and authentication compatibility. Test the Zabbix data-source plugin and other approved plugins alongside Grafana updates. |
+| PostgreSQL | Apply supported minor releases and plan major-version migrations as separate changes. Check extension compatibility, replication, database performance, backup integrity and recovery capability. |
+| TimescaleDB (if adopted) | Maintain compatible PostgreSQL, Zabbix and extension versions; follow supported extension and schema migration procedures and validate retention, compression and query behaviour. |
+| Supporting components | Maintain the web server, PHP runtime, reverse proxy, load balancers, failover tooling, backup software and relevant dependencies within the agreed support boundary. |
+| Optional AI and integrations | Maintain connector code, runtime dependencies, API compatibility and model configurations; regression-test Jira/Confluence/Git workflows, deduplication and approval controls. |
+
+### Release and upgrade strategy
+
+| Change category | Proposed approach |
+| --- | --- |
+| Security and critical bug fixes | Assess exposure and urgency; expedite through approved emergency change procedures where required. |
+| Routine maintenance releases | Review monthly and deploy through a tested, approved maintenance window, subject to compatibility and risk. |
+| Major or feature upgrades | Review quarterly; plan and test as a separate change based on support lifecycle, business need, compatibility and migration effort. |
+| End-of-support releases | Maintain an upgrade roadmap with agreed target dates, risk exceptions and accountable owners. |
+
+Prefer a supported, stable release or LTS branch where available and suitable for the customer's requirements. Do not automatically deploy every new feature release or allow unattended major upgrades. The target versions and upgrade sequence must be checked against the vendor's documentation and the customer's approved compatibility matrix.
+
+### Controlled application upgrade process
+
+1. **Assess:** Review release notes, security advisories, known issues, supported upgrade paths, database requirements and integration dependencies.
+2. **Prepare:** Record the current versions and configuration baseline; confirm backups are recoverable, available capacity, maintenance scope and an agreed recovery plan. Estimate schema migration time using representative data volumes.
+3. **Test:** Rehearse the upgrade in a representative non-production environment, including database migrations, dashboard rendering, agent/proxy collection, synthetic alerts, API and notification tests, and optional integrations.
+4. **Approve and deploy:** Obtain change approval. Apply the vendor-supported component sequence, using rolling maintenance only where mixed versions and schema compatibility are explicitly supported. Monitor the change throughout and stop when agreed acceptance criteria are breached.
+5. **Validate:** Confirm data collection and freshness, trigger evaluation, notifications, dashboards, database health, integration behaviour and application performance. Record evidence of any gaps and verify normal service after the change.
+6. **Close and document:** Update the version inventory, Jira change record and Confluence runbooks where adopted. Optional Git can retain reviewed deployment definitions and configuration changes. Record exceptions, lessons learned and follow-up actions.
+
+### High availability and application upgrade limitations
+
+**The zero planned downtime objective for clustered BAU OS patching does not automatically apply to upgrades of the core monitoring applications.**
+
+- Zabbix major-version upgrades may require all HA server nodes to be stopped while the shared database schema is upgraded. Follow the applicable Zabbix upgrade and HA instructions; do not assume that an active/standby pair permits a rolling major upgrade.
+- Grafana rolling upgrades may be possible for compatible releases, but mixed-version instances, database migrations and plugin changes can introduce temporary errors or require a maintenance window.
+- PostgreSQL minor releases may be applied through a supported HA maintenance sequence. Major releases require a planned migration, such as pg_upgrade or a separately engineered replication-based cutover. Any local database failover or switchover can briefly interrupt connections.
+- Backups, tested recovery procedures and a realistic rollback plan are essential. Where a database schema has changed, reinstalling the older application package alone may not be a valid rollback; restoration or forward recovery may be necessary.
+
+Where uninterrupted monitoring cannot be assured, agree a maintenance window and temporary monitoring arrangements with the customer. Proxy buffering can help preserve collected data where supported but does not guarantee uninterrupted trigger evaluation or notification delivery. High availability remains a BAU resilience measure and is not a replacement for disaster recovery.
+
+### Commercial maintenance scope
+
+Routine application security patches, compatible maintenance releases, dependency reviews and lifecycle planning are covered within the indicative annual standard maintenance agreement's agreed engineering allowances. Major application upgrades, complex database migrations, additional environments or out-of-hours work exceeding the agreed scope will be assessed and separately quoted where necessary. The annual fee remains unchanged at this proposal stage.
+
+Vendor references: [Zabbix upgrade guidance](https://www.zabbix.com/documentation/current/en/manual/installation/upgrade), [Zabbix HA upgrade guidance](https://www.zabbix.com/documentation/current/en/manual/concepts/server/ha), [Grafana upgrade guidance](https://grafana.com/docs/grafana/latest/upgrade-guide/), [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) and [PostgreSQL upgrade guidance](https://www.postgresql.org/docs/current/upgrading.html).
+
 ### Disaster recovery testing
 
 Disaster recovery (DR) testing establishes whether systems, data and business services can be restored following a significant disruption. We can help design, coordinate, execute and document agreed recovery exercises, working alongside the customer's infrastructure, application and business continuity teams.
@@ -513,7 +565,8 @@ Agree recovery time objectives (RTO) and recovery point objectives (RPO) for eac
 | --- | --- |
 | Monitoring, automated alerts and configured backup health checks | Continuous or scheduled according to service criticality |
 | OS patch assessment and exception reporting | Weekly |
-| Planned monitoring-platform patching and validation | Monthly, subject to change approval |
+| Planned monitoring-platform OS and core application patching and validation | Monthly, subject to change approval |
+| Core application version and upgrade roadmap review | Quarterly |
 | Service health, capacity and improvement review | Monthly |
 | Scoped resilience or component recovery exercise | Quarterly, subject to an agreed test schedule |
 | Monitoring-platform backup restore and recovery exercise | At least annually; more frequently where recovery objectives require it |
@@ -529,7 +582,7 @@ Proposed AI assistance can summarise patch assessments, compare pre- and post-te
 
 ### Scope of the annual maintenance agreement
 
-The indicative £36,000 annual standard maintenance agreement includes agreed monitoring-platform OS patching, lifecycle management, scoped monitoring-platform resilience and DR testing, technical assistance and service reviews within contracted engineering allowances. We can additionally support customer-wide patch coordination, resilience testing and DR exercises as a separately agreed service where effort, coverage, out-of-hours work or business-critical responsibilities exceed the standard allowance.
+The indicative £36,000 annual standard maintenance agreement includes agreed monitoring-platform OS and core application patching, compatible maintenance releases, lifecycle management, scoped monitoring-platform resilience and DR testing, technical assistance and service reviews within contracted engineering allowances. We can additionally support customer-wide patch coordination, resilience testing and DR exercises as a separately agreed service where effort, coverage, out-of-hours work or business-critical responsibilities exceed the standard allowance.
 
 The customer retains ownership of its wider estate, business continuity plans, change approvals and business acceptance unless explicitly delegated. Test frequency, covered systems, expected deliverables, staffing and any additional fees are agreed in the statement of work.
 
@@ -561,7 +614,7 @@ Planning assumption: up to 50 Proxmox hypervisors and 500 virtual machines and c
 | Service | Annual fee |
 | --- | ---: |
 | Platform maintenance and administration | £6,000 |
-| Monitoring-platform OS and software patching and lifecycle management | £4,000 |
+| Monitoring-platform OS and core application patching and lifecycle management | £4,000 |
 | Dashboard development and enhancement | £4,000 |
 | Monitoring and alerting optimisation | £4,000 |
 | AI integration maintenance | £5,000 |
